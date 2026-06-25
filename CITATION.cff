@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SARDAUKAR: Species–Area Richness Dashboard — Analysing Undersampling in Kury's Arachnid Records"
+abstract: >-
+  An interactive HTML/D3 dashboard for exploring the species–area relationship and
+  the environmental determinants of world Opiliones richness at country level, built
+  on data from the World Catalogue of Opiliones (WCO-Lite).
+type: software
+authors:
+  - family-names: Kury
+    given-names: Adriano B.
+    affiliation: "Museu Nacional, Universidade Federal do Rio de Janeiro"
+version: "3.5"
+date-released: 2026-06-25
+license: MIT
+keywords:
+  - Opiliones
+  - harvestmen
+  - species-area relationship
+  - macroecology
+  - biodiversity
+  - WCO-Lite
+# doi: 10.5281/zenodo.XXXXXXX   # uncomment and fill after Zenodo deposit

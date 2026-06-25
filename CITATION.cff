@@ -4,13 +4,14 @@ title: "SARDAUKAR: Species–Area Richness Dashboard — Analysing Undersampling
 abstract: >-
   An interactive HTML/D3 dashboard for exploring the species–area relationship and
   the environmental determinants of world Opiliones richness at country level, built
-  on data from the World Catalogue of Opiliones (WCO-Lite).
+  on data from the World Catalogue of Opiliones (WCO-Lite). Version 3.6 adds insularity
+  to the full model (R2 ~ 0.65) and a residual-table export.
 type: software
 authors:
   - family-names: Kury
     given-names: Adriano B.
     affiliation: "Museu Nacional, Universidade Federal do Rio de Janeiro"
-version: "3.5"
+version: "3.6"
 date-released: 2026-06-25
 license: MIT
 keywords:
@@ -20,4 +21,4 @@ keywords:
   - macroecology
   - biodiversity
   - WCO-Lite
-# doi: 10.5281/zenodo.XXXXXXX   # uncomment and fill after Zenodo deposit
+# doi: 10.5281/zenodo.XXXXXXX   # uncomment and fill with the v3.6 version DOI after release

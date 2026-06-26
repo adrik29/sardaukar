@@ -35,7 +35,8 @@ output of the regression.
 
 ### Reproducibility
 The dataset and the interactive tool used to explore these relationships (SARDAUKAR) are
-archived at Zenodo (version DOI 10.5281/zenodo.20838413).
+archived at Zenodo (concept DOI 10.5281/zenodo.20838413, which resolves to the latest version;
+cite the version DOI of the specific release used).
 
 ---
 

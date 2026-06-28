@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use SARDAUKAR, please cite it as below."
+title: "SARDAUKAR: Species–Area Richness Dashboard — Analysing Undersampling in Kury's Arachnid Records"
+abstract: >-
+  An interactive, standalone HTML application for exploring the global,
+  country-level diversity of harvestmen (Arachnida: Opiliones). It fits the
+  species–area relationship and multivariate richness models in the browser
+  and lets the user explore how environmental variables and research effort
+  shape the recorded richness of each country.
+type: software
+authors:
+  - family-names: Kury
+    given-names: Adriano Brilhante
+    orcid: "https://orcid.org/0000-0002-8334-6204"
+    affiliation: "Departamento de Invertebrados, Museu Nacional/Universidade Federal do Rio de Janeiro, Brazil"
+version: "3.9"
+date-released: 2026-06-28
+license: MIT
+repository-code: "https://github.com/adrik29/sardaukar"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20838413
+    description: "Concept DOI (always resolves to the latest version)"
+keywords:
+  - Opiliones
+  - harvestmen
+  - Arachnida
+  - species–area relationship
+  - biodiversity
+  - macroecology
+  - sampling effort
+  - Linnean shortfall
+  - Wallacean shortfall

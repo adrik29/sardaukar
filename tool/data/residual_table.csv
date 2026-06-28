@@ -1,0 +1,143 @@
+﻿iso,country,species,predicted,obs_pred_ratio,residual_log,endemic,climate,insularity,research_effort
+BRA,Brazil,1019,153.3,6.647,0.823,761,Tropical,Continental,4
+SGP,Singapore,27,5.6,4.859,0.687,17,Tropical,LandBridge,5
+ZAF,South Africa,205,42.5,4.827,0.684,194,Medit/DryCont,Continental,4
+VEN,Venezuela,380,81.1,4.684,0.671,322,Tropical,Continental,4
+MEX,Mexico,281,67.5,4.165,0.62,246,Medit/DryCont,Continental,4
+AUS,Australia,246,60.5,4.067,0.609,244,Medit/DryCont,Continental,4
+NZL,New Zealand,229,57.7,3.97,0.599,228,Temperate,Oceanic,4
+LUX,Luxembourg,30,7.8,3.825,0.583,0,Temperate,Continental,5
+SYC,Seychelles,19,5.2,3.666,0.564,18,Tropical,Oceanic,3
+ITA,Italy,145,42.0,3.451,0.538,46,Temperate,Continental,5
+HRV,Croatia,85,27.0,3.149,0.498,18,Temperate,Continental,5
+ESP,Spain,125,40.1,3.119,0.494,63,Temperate,Continental,5
+MNE,Montenegro,60,20.6,2.907,0.463,11,Temperate,Continental,4
+ECU,Ecuador,180,62.6,2.874,0.459,156,Tropical,Continental,3
+CRI,Costa Rica,126,44.8,2.812,0.449,104,Tropical,Continental,3
+NPL,Nepal,131,46.9,2.793,0.446,111,Temperate,Continental,4
+CUB,Cuba,71,25.5,2.782,0.444,70,Tropical,Oceanic,3
+NLD,Netherlands,34,12.3,2.756,0.44,0,Temperate,Continental,5
+SVN,Slovenia,68,24.7,2.749,0.439,3,Temperate,Continental,5
+GRC,Greece,74,27.8,2.659,0.425,30,Temperate,Continental,4
+IND,India,236,90.8,2.599,0.415,192,Tropical,Continental,2
+MYS,Malaysia,204,79.3,2.574,0.411,167,Tropical,Continental,3
+BGR,Bulgaria,58,24.7,2.35,0.371,10,Temperate,Continental,4
+FRA,France,115,49.9,2.306,0.363,18,Temperate,Continental,5
+USA,USA,302,131.0,2.305,0.363,196,Temperate,Continental,4
+TTO,Trinidad and Tobago,25,11.1,2.25,0.352,19,Tropical,Oceanic,3
+BIH,Bosnia and Herzegovina,64,28.8,2.224,0.347,8,Temperate,Continental,4
+AZE,Azerbaijan,39,18.0,2.164,0.335,11,Medit/DryCont,Continental,4
+ISR,Israel,14,6.6,2.125,0.327,4,Medit/DryCont,Continental,3
+TUR,Turkey,105,49.8,2.106,0.324,40,Temperate,Continental,3
+PER,Peru,202,96.5,2.093,0.321,177,Tropical,Continental,3
+MKD,North Macedonia,33,15.8,2.084,0.319,10,Temperate,Continental,3
+IDN,Indonesia,341,167.2,2.04,0.31,281,Tropical,LandBridge,3
+DZA,Algeria,27,13.5,2.004,0.302,5,Medit/DryCont,Continental,3
+MMR,Myanmar,176,87.9,2.003,0.302,147,Tropical,Continental,2
+COL,Colombia,218,110.9,1.966,0.294,194,Tropical,Continental,3
+DNK,Denmark,29,15.1,1.923,0.284,0,Temperate,Continental,5
+HUN,Hungary,36,18.8,1.919,0.283,0,Temperate,Continental,5
+BEL,Belgium,32,16.7,1.916,0.282,0,Temperate,Continental,5
+TZA,"Tanzania, United Republic of",98,52.3,1.875,0.273,67,Tropical,Continental,2
+SRB,Serbia,47,25.1,1.874,0.273,7,Temperate,Continental,5
+PHL,Philippines,123,67.0,1.835,0.264,122,Tropical,Oceanic,3
+EGY,Egypt,7,3.9,1.815,0.259,2,Medit/DryCont,Continental,2
+CHL,Chile,120,68.1,1.763,0.246,104,Temperate,Continental,3
+CZE,Czechia,38,21.7,1.75,0.243,0,Temperate,Continental,5
+AUT,Austria,66,37.7,1.749,0.243,3,Temperate,Continental,5
+THA,Thailand,104,60.3,1.725,0.237,89,Tropical,Continental,3
+SVK,Slovakia,36,21.2,1.696,0.229,0,Temperate,Continental,5
+NCL,New Caledonia,30,17.7,1.69,0.228,28,Tropical,Oceanic,3
+GEO,Georgia,57,33.8,1.689,0.228,17,Temperate,Continental,3
+PAN,Panama,70,42.8,1.637,0.214,56,Tropical,Continental,3
+CHE,Switzerland,52,32.3,1.609,0.207,1,Temperate,Continental,5
+COD,"Congo, the Democratic Republic of the",146,93.0,1.569,0.196,111,Tropical,Continental,2
+ARG,Argentina,100,66.0,1.515,0.181,50,Temperate,Continental,4
+ROU,Romania,48,32.0,1.502,0.177,9,Temperate,Continental,4
+ALB,Albania,35,23.5,1.488,0.173,1,Temperate,Continental,3
+DEU,Germany,54,37.2,1.45,0.161,0,Temperate,Continental,5
+STP,Sao Tome and Principe,11,7.9,1.4,0.146,8,Tropical,Oceanic,2
+PRT,Portugal,35,25.6,1.365,0.135,11,Temperate,Continental,4
+POL,Poland,38,29.3,1.298,0.113,0,Temperate,Continental,5
+TUN,Tunisia,16,12.5,1.285,0.109,0,Medit/DryCont,Continental,3
+BLZ,Belize,28,22.5,1.246,0.096,16,Tropical,Continental,3
+JPN,Japan,107,87.1,1.229,0.089,84,Temperate,LandBridge,4
+GTM,Guatemala,58,47.2,1.228,0.089,32,Tropical,Continental,3
+UKR,Ukraine,42,35.7,1.175,0.07,6,Medit/DryCont,Continental,4
+MDG,Madagascar,66,57.0,1.159,0.064,65,Tropical,Oceanic,3
+GNQ,Equatorial Guinea,31,27.5,1.128,0.052,21,Tropical,Continental,2
+CIV,Côte d'Ivoire,41,37.1,1.106,0.044,16,Tropical,Continental,2
+IRN,Iran,30,29.2,1.027,0.012,9,Medit/DryCont,Continental,3
+CYP,Cyprus,7,6.8,1.025,0.011,2,Medit/DryCont,Oceanic,3
+LBY,Libya,7,6.9,1.013,0.005,2,Medit/DryCont,Continental,2
+LVA,Latvia,17,17.0,0.999,-0.001,0,Temperate,Continental,4
+MAR,Morocco,23,23.5,0.981,-0.009,4,Medit/DryCont,Continental,3
+CMR,Cameroon,55,56.4,0.975,-0.011,34,Tropical,Continental,2
+RWA,Rwanda,20,21.0,0.952,-0.021,6,Tropical,Continental,2
+SUR,Suriname,41,44.2,0.927,-0.033,26,Tropical,Continental,3
+CHN,China,115,126.5,0.909,-0.041,92,Temperate,Continental,4
+SLV,El Salvador,19,21.5,0.884,-0.054,12,Tropical,Continental,2
+EST,Estonia,12,14.4,0.833,-0.079,0,Temperate,Continental,5
+TWN,Taiwan,35,42.1,0.83,-0.081,29,Tropical,LandBridge,3
+LKA,Sri Lanka,26,33.2,0.782,-0.107,22,Tropical,LandBridge,2
+PRI,Puerto Rico,12,15.4,0.778,-0.109,9,Tropical,Oceanic,3
+KEN,Kenya,28,36.0,0.777,-0.109,12,Medit/DryCont,Continental,2
+MTQ,Martinique,6,7.9,0.762,-0.118,6,Tropical,Oceanic,3
+KOS,Kosovo,9,12.0,0.748,-0.126,1,Temperate,Continental,3
+FSM,"Micronesia, Federated States of",7,9.4,0.746,-0.128,6,Tropical,Oceanic,2
+FRO,Faroe Islands,7,9.5,0.737,-0.132,0,Temperate,Oceanic,4
+BOL,"Bolivia, Plurinational State of",48,65.8,0.73,-0.137,43,Tropical,Continental,2
+BLR,Belarus,18,25.0,0.72,-0.143,0,Temperate,Continental,4
+LBN,Lebanon,8,11.2,0.716,-0.145,2,Temperate,Continental,3
+GUY,Guyana,36,50.6,0.711,-0.148,29,Tropical,Continental,3
+HTI,Haiti,14,20.1,0.695,-0.158,11,Tropical,Oceanic,2
+MUS,Mauritius,6,8.9,0.677,-0.169,5,Tropical,Oceanic,3
+JAM,Jamaica,11,16.7,0.659,-0.181,8,Tropical,Oceanic,3
+RUS,Russian Federation,92,142.7,0.645,-0.191,28,Cold,Continental,4
+PNG,Papua New Guinea,74,115.5,0.64,-0.194,64,Tropical,LandBridge,2
+IRL,Ireland,21,34.0,0.618,-0.209,0,Temperate,LandBridge,5
+TKM,Turkmenistan,7,11.7,0.597,-0.224,2,Medit/DryCont,Continental,2
+GBR,United Kingdom,32,53.7,0.596,-0.225,0,Temperate,LandBridge,5
+PRY,Paraguay,23,39.4,0.584,-0.233,4,Tropical,Continental,2
+LTU,Lithuania,10,17.2,0.583,-0.235,0,Temperate,Continental,4
+VNM,Vietnam,35,60.4,0.579,-0.237,31,Tropical,Continental,2
+TGO,Togo,11,19.1,0.576,-0.239,3,Tropical,Continental,2
+URY,Uruguay,21,36.5,0.575,-0.24,5,Temperate,Continental,3
+UGA,Uganda,22,38.6,0.571,-0.244,6,Tropical,Continental,2
+GHA,Ghana,17,30.9,0.55,-0.26,7,Tropical,Continental,2
+SWE,Sweden,22,41.0,0.537,-0.27,0,Cold,Continental,5
+BRN,Brunei Darussalam,11,20.5,0.535,-0.271,6,Tropical,LandBridge,3
+REU,Réunion,5,9.4,0.535,-0.272,4,Tropical,Oceanic,3
+FIN,Finland,17,32.1,0.529,-0.276,0,Cold,Continental,5
+KAZ,Kazakhstan,19,37.4,0.509,-0.294,7,Medit/DryCont,Continental,2
+ETH,Ethiopia,29,57.3,0.506,-0.296,27,Medit/DryCont,Continental,2
+SYR,Syrian Arab Republic,7,14.2,0.492,-0.308,2,Medit/DryCont,Continental,2
+NAM,Namibia,11,23.6,0.467,-0.331,7,Medit/DryCont,Continental,2
+ARM,Armenia,7,15.2,0.462,-0.335,0,Medit/DryCont,Continental,2
+DOM,Dominican Republic,11,23.8,0.462,-0.336,9,Tropical,Oceanic,2
+IRQ,Iraq,6,13.5,0.445,-0.352,1,Medit/DryCont,Continental,2
+KGZ,Kyrgyzstan,14,31.4,0.445,-0.351,7,Cold,Continental,2
+UZB,Uzbekistan,7,16.4,0.426,-0.37,2,Medit/DryCont,Continental,2
+GUF,French Guiana,15,37.0,0.406,-0.392,7,Tropical,Continental,3
+BDI,Burundi,8,19.9,0.402,-0.396,0,Tropical,Continental,2
+MOZ,Mozambique,19,48.8,0.389,-0.41,13,Tropical,Continental,2
+GNB,Guinea-Bissau,7,19.6,0.358,-0.447,3,Tropical,Continental,2
+PAK,Pakistan,9,25.2,0.357,-0.448,5,Medit/DryCont,Continental,1
+NOR,Norway,23,66.5,0.346,-0.461,0,Cold,Continental,5
+TJK,Tajikistan,12,35.9,0.334,-0.476,5,Cold,Continental,2
+HND,Honduras,14,43.1,0.325,-0.488,13,Tropical,Continental,2
+MNG,Mongolia,11,34.7,0.317,-0.499,2,Cold,Continental,2
+AGO,Angola,20,65.3,0.306,-0.514,18,Tropical,Continental,2
+FJI,Fiji,7,23.2,0.302,-0.521,5,Tropical,Oceanic,2
+CAN,Canada,37,123.8,0.299,-0.524,1,Cold,Continental,4
+GIN,Guinea,14,48.8,0.287,-0.542,1,Tropical,Continental,2
+SLB,Solomon Islands,9,31.8,0.283,-0.549,8,Tropical,Oceanic,2
+KOR,"Korea, Republic of",11,39.9,0.276,-0.559,6,Temperate,Continental,3
+AFG,Afghanistan,7,30.6,0.229,-0.641,1,Medit/DryCont,Continental,1
+COG,Congo,10,43.9,0.228,-0.642,4,Tropical,Continental,2
+GAB,Gabon,9,45.1,0.2,-0.7,3,Tropical,Continental,2
+BTN,Bhutan,8,42.2,0.19,-0.722,2,Temperate,Continental,1
+ZWE,Zimbabwe,6,32.9,0.183,-0.739,0,Medit/DryCont,Continental,1
+PRK,"Korea, Democratic People's Republic of",7,38.7,0.181,-0.743,1,Temperate,Continental,1
+BGD,Bangladesh,6,38.1,0.158,-0.802,2,Tropical,Continental,1
+LAO,Lao People's Democratic Republic,5,57.2,0.087,-1.058,3,Tropical,Continental,1

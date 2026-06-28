@@ -1,0 +1,29 @@
+SARDAUKAR — dataset license
+Copyright (c) 2026 Adriano Brilhante Kury
+
+The DATA files in this repository (the contents of the data/ folder:
+SARDAUKAR_data.csv and residual_table.csv) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt the data for any purpose, including
+commercially, provided you give appropriate credit, link to the license,
+and indicate if changes were made.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+NOTE: The data aggregate third-party sources, each under its own terms;
+credit them when reusing:
+  - Species and endemism: WCO-Lite (World Catalogue of Opiliones).
+  - Area: World Bank Open Data (AG.LND.TOTL.K2).
+  - Ruggedness: Nunn & Puga (2012), via Our World in Data.
+  - Temperature, precipitation: World Bank CCKP (CRU TS 4.09, 1991–2020).
+  - Forest cover: FAO Forest Resources Assessment 2025.
+  - Insularity and research-effort scores: assigned by the author.
+
+The SOFTWARE (the tool/ folder) is licensed separately under the MIT
+License; see LICENSE.
+
+Suggested citation:
+Kury, A.B. (2026) SARDAUKAR: Species–Area Richness Dashboard — Analysing
+Undersampling in Kury's Arachnid Records (Version 3.9) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.20838413

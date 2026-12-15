@@ -1,11 +1,32 @@
-Data and documentation in this repository (the contents of data/ and docs/)
-are licensed under the Creative Commons Attribution 4.0 International License
-(CC-BY 4.0).
+SARDAUKAR — dataset license
+Copyright (c) 2026 Adriano Brilhante Kury
 
-You are free to share and adapt the material for any purpose, even commercially,
-provided you give appropriate credit.
+The DATA files in this repository (the contents of the data/ folder) are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
 
-Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+You are free to share and adapt the data for any purpose, including
+commercially, provided you give appropriate credit, link to the license,
+and indicate if changes were made.
 
-Attribution: Kury, A. B. (2026) SARDAUKAR: Species–Area Richness Dashboard.
-Data derived from the World Catalogue of Opiliones (WCO-Lite).
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+NOTE: The data aggregate third-party sources, each under its own terms;
+credit them when reusing:
+  - Species and endemism: Faucherium checklist (2026-11-04), derived from
+    WCO-Lite (World Catalogue of Opiliones).
+  - Area: World Bank Open Data (AG.LND.TOTL.K2).
+  - Ruggedness: Nunn & Puga (2012), via Our World in Data.
+  - Temperature, precipitation: World Bank CCKP (CRU TS 4.09, 1991–2020).
+  - Forest cover: FAO Forest Resources Assessment 2025.
+  - Country centroids: computed from Natural Earth 1:50m admin-0 map subunits
+    (public domain).
+  - Insularity and research-effort rubric: assigned by the authors.
+
+The SOFTWARE (the tool/ folder) is licensed separately under the MIT
+License; see LICENSE.
+
+Suggested citation:
+Kury, A.B. (2026) SARDAUKAR: Species–Area Richness Dashboard — Analysing
+Undersampling in Kury's Arachnid Records (Version 4.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.20838413

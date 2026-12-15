@@ -1,0 +1,5 @@
+Input data: Supplementary Material S1.csv.
+Response: recorded terminal-taxon richness from Faucherium, 4 November 2026.
+Environmental covariates and country coordinates: archived in Supplementary Material S1.
+Research effort: local_specialist and collecting_continuity (0–2 each) entered separately; effort_index is their sum.
+Residual spatial field: penalised spherical thin-plate smooth of unit-sphere coordinates.

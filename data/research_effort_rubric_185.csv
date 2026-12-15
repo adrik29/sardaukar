@@ -1,0 +1,186 @@
+iso,country,species,endemic,local_specialist,collecting_continuity,effort_index,access,access_reason,access_basis,research_effort_v39
+AFG,Afghanistan,7,1,0,0,0,0,conflict; infrastructure,expert,1.0
+ALB,Albania,35,1,0,1,1,2,,expert,3.0
+DZA,Algeria,27,5,0,0,0,1,,expert,3.0
+AND,Andorra,6,0,0,0,0,2,,expert,
+AGO,Angola,20,18,0,0,0,1,,expert,2.0
+ATG,Antigua and Barbuda,2,2,0,0,0,2,,expert,
+ARG,Argentina,100,49,2,2,4,2,,expert,4.0
+ARM,Armenia,7,0,0,0,0,0,legal; conflict,expert,2.0
+AUS,Australia,246,244,2,2,4,2,,expert,4.0
+AUT,Austria,66,3,2,2,4,2,,expert,5.0
+AZE,Azerbaijan,39,11,2,2,4,2,,expert,4.0
+PT-20,Azores,1,0,0,0,0,2,,expert,
+BHS,Bahamas,3,3,0,0,0,2,,expert,
+BGD,Bangladesh,6,2,0,0,0,0,infrastructure,expert,1.0
+BLR,Belarus,18,0,0,0,0,1,legal (uncertain),expert,4.0
+BEL,Belgium,33,0,2,2,4,2,,expert,5.0
+BLZ,Belize,28,16,0,1,1,2,,expert,3.0
+BTN,Bhutan,8,2,0,0,0,0,legal,expert,1.0
+BOL,Bolivia,48,43,0,0,0,1,bureaucracy,expert,2.0
+BIH,Bosnia and Herzegovina,64,8,0,2,2,2,,expert,4.0
+BWA,Botswana,1,0,0,0,0,0,uncertain,expert,
+BRA,Brazil,1022,962,2,2,4,2,,expert,4.0
+BRN,Brunei,11,6,0,0,0,0,legal (uncertain),expert,3.0
+BGR,Bulgaria,58,10,2,2,4,2,,expert,4.0
+BDI,Burundi,8,0,0,1,1,1,bureaucracy,expert,2.0
+KHM,Cambodia,4,2,0,0,0,0,legal (uncertain),expert,
+CMR,Cameroon,55,34,0,1,1,2,,expert,2.0
+CAN,Canada,37,1,1,2,3,2,,expert,4.0
+ES-CN,Canary Islands,9,6,0,0,0,2,,expert,
+CAF,Central African Republic,1,1,0,0,0,0,infrastructure,expert,
+TCD,Chad,4,2,0,0,0,0,infrastructure,expert,
+CHL,Chile,120,104,1,2,3,2,,expert,3.0
+CHN,China,115,92,2,2,4,2,,expert,4.0
+COL,Colombia,219,195,1,2,3,1,bureaucracy,expert,3.0
+COM,Comoros,2,2,0,0,0,1,bureaucracy,literature,
+COG,Congo,10,4,0,0,0,1,infrastructure,expert,2.0
+COD,"Congo, Democratic Republic of the",146,111,0,1,1,1,conflict,expert,2.0
+CRI,Costa Rica,126,104,0,1,1,2,,expert,3.0
+HRV,Croatia,85,18,0,2,2,2,,expert,5.0
+CUB,Cuba,71,70,0,1,1,1,bureaucracy,expert,3.0
+CUW,Curaçao,2,2,0,0,0,2,,expert,
+CYP,Cyprus,7,2,0,1,1,2,,expert,3.0
+CZE,Czechia,38,0,2,2,4,2,,expert,5.0
+CIV,Côte d'Ivoire,41,16,0,1,1,2,,expert,2.0
+DNK,Denmark,29,0,2,2,4,2,,expert,5.0
+DMA,Dominica,3,3,0,0,0,2,,expert,
+DOM,Dominican Republic,11,9,0,0,0,2,,expert,2.0
+ECU,Ecuador,183,158,0,2,2,2,,expert,3.0
+EGY,Egypt,7,2,0,0,0,1,bureaucracy,expert,2.0
+SLV,El Salvador,19,12,0,0,0,2,,expert,2.0
+GNQ,Equatorial Guinea,31,21,0,0,0,2,,expert,2.0
+ERI,Eritrea,1,0,0,0,0,0,legal,literature,
+EST,Estonia,12,0,0,2,2,2,,expert,5.0
+SWZ,Eswatini,1,0,0,0,0,0,legal (uncertain),expert,
+ETH,Ethiopia,29,27,0,1,1,1,,expert,2.0
+FRO,Faroe Islands,7,0,0,2,2,2,,expert,4.0
+FJI,Fiji,7,5,0,0,0,2,,expert,2.0
+FIN,Finland,17,0,1,2,3,2,,expert,5.0
+FRA,France,115,18,2,2,4,2,,expert,5.0
+GUF,French Guiana,15,7,0,0,0,2,,expert,3.0
+ATF,French Southern Territories,1,1,0,0,0,1,remoteness,expert,
+GAB,Gabon,9,3,0,0,0,1,,expert,2.0
+GEO,Georgia,59,19,2,2,4,2,,expert,3.0
+DEU,Germany,54,0,2,2,4,2,,expert,5.0
+GHA,Ghana,17,7,0,0,0,2,uncertain,literature,2.0
+GIB,Gibraltar,2,0,0,0,0,2,,expert,
+GRC,Greece,74,30,0,2,2,2,,expert,4.0
+GRL,Greenland,1,0,0,0,0,2,,expert,
+GRD,Grenada,3,3,0,0,0,2,,expert,
+GLP,Guadeloupe,2,1,0,0,0,2,,expert,
+GTM,Guatemala,58,32,0,1,1,2,,expert,3.0
+GIN,Guinea,14,1,0,0,0,2,,expert,2.0
+GNB,Guinea-Bissau,7,3,0,0,0,2,,expert,2.0
+GUY,Guyana,36,29,0,0,0,2,,expert,3.0
+HTI,Haiti,14,11,0,0,0,0,conflict; infrastructure,expert,2.0
+HND,Honduras,14,13,0,0,0,2,,expert,2.0
+HUN,Hungary,36,0,1,2,3,2,,expert,5.0
+ISL,Iceland,4,0,0,0,0,2,,expert,
+IND,India,236,192,0,1,1,0,legal,expert,2.0
+IDN,Indonesia,330,300,0,2,2,0,legal,expert,3.0
+IRN,Iran,30,9,0,1,1,1,bureaucracy,expert,3.0
+IRQ,Iraq,6,1,0,0,0,1,bureaucracy,expert,2.0
+IRL,Ireland,21,0,1,2,3,2,,expert,5.0
+ISR,Israel,14,4,0,0,0,1,conflict,expert,3.0
+ITA,Italy,147,46,1,2,3,2,,expert,5.0
+JAM,Jamaica,11,8,0,0,0,2,,expert,3.0
+JPN,Japan,107,84,2,2,4,2,,expert,4.0
+JOR,Jordan,2,0,0,0,0,1,bureaucracy,expert,
+KAZ,Kazakhstan,20,7,0,1,1,2,,expert,2.0
+KEN,Kenya,28,12,0,1,1,2,,expert,2.0
+PRK,"Korea, Democratic People's Republic of",7,1,0,0,0,0,legal,expert,1.0
+KOR,"Korea, Republic of",11,6,0,1,1,2,,expert,3.0
+KOS,Kosovo,20,1,0,0,0,2,,expert,3.0
+KGZ,Kyrgyzstan,15,8,0,1,1,2,,expert,2.0
+LAO,Laos,5,3,0,0,0,2,,expert,1.0
+LVA,Latvia,17,0,0,0,0,2,,expert,4.0
+LBN,Lebanon,8,2,0,0,0,0,conflict,expert,3.0
+LSO,Lesotho,4,2,0,0,0,0,legal (uncertain),expert,
+LBR,Liberia,1,0,0,0,0,0,infrastructure,expert,
+LBY,Libya,7,2,0,1,1,1,,expert,2.0
+LTU,Lithuania,10,0,0,1,1,2,,expert,4.0
+LUX,Luxembourg,30,0,1,2,3,2,,expert,5.0
+MDG,Madagascar,66,65,0,1,1,1,bureaucracy,literature,3.0
+PT-30,Madeira and Savage Islands,2,1,0,0,0,2,,expert,
+MWI,Malawi,1,1,0,0,0,1,,expert,
+MYS,Malaysia,204,166,0,1,1,1,bureaucracy,expert,3.0
+MLT,Malta,6,0,0,1,1,2,,expert,
+MTQ,Martinique,6,6,0,0,0,2,,expert,3.0
+MUS,Mauritius,6,5,0,0,0,1,bureaucracy,expert,3.0
+MEX,Mexico,281,246,2,2,4,2,,expert,4.0
+FSM,"Micronesia, Federated States of",7,6,0,0,0,2,,expert,2.0
+MNG,Mongolia,11,2,0,1,1,1,remoteness; infrastructure,expert,2.0
+MNE,Montenegro,60,11,0,2,2,2,,expert,4.0
+MSR,Montserrat,1,0,0,0,0,2,,expert,
+MAR,Morocco,23,4,0,1,1,2,,expert,3.0
+MOZ,Mozambique,19,13,0,0,0,2,,expert,2.0
+MMR,Myanmar,177,147,0,1,1,0,conflict,expert,2.0
+NAM,Namibia,11,7,0,0,0,1,infrastructure,expert,2.0
+NPL,Nepal,131,111,0,2,2,2,,expert,4.0
+NLD,Netherlands,35,0,2,2,4,2,,expert,5.0
+NCL,New Caledonia,30,28,0,1,1,2,,expert,3.0
+NZL,New Zealand,229,228,2,2,4,2,,expert,4.0
+NIC,Nicaragua,2,0,0,0,0,2,,expert,
+NGA,Nigeria,3,1,0,0,0,0,security,literature,
+MKD,North Macedonia,33,10,0,1,1,2,,expert,3.0
+NOR,Norway,23,0,1,2,3,2,,expert,5.0
+PAK,Pakistan,9,5,0,0,0,1,security,literature,1.0
+PLW,Palau,1,1,0,0,0,2,,expert,
+PSE,"Palestine, State of",4,1,0,0,0,0,conflict,expert,
+PAN,Panama,70,56,0,1,1,2,,expert,3.0
+PNG,Papua New Guinea,74,64,0,0,0,1,bureaucracy,expert,2.0
+PRY,Paraguay,23,4,0,1,1,2,,expert,2.0
+PER,Peru,203,177,0,2,2,1,bureaucracy,expert,3.0
+PHL,Philippines,123,122,0,1,1,0,legal,expert,3.0
+POL,Poland,38,0,2,2,4,2,,expert,5.0
+PRT,Portugal,34,10,0,2,2,2,,expert,4.0
+PRI,Puerto Rico,13,10,0,0,0,2,,expert,3.0
+ROU,Romania,48,9,1,2,3,2,,expert,4.0
+RUS,Russian Federation,93,29,1,2,3,2,,expert,4.0
+RWA,Rwanda,20,6,0,1,1,1,bureaucracy,expert,2.0
+REU,Réunion,5,4,0,0,0,0,legal,expert,3.0
+KNA,Saint Kitts and Nevis,1,0,0,0,0,2,,expert,
+VCT,Saint Vincent and the Grenadines,4,4,0,0,0,2,,expert,
+WSM,Samoa,4,4,0,0,0,2,,expert,
+STP,Sao Tome and Principe,11,8,0,0,0,2,,expert,2.0
+SAU,Saudi Arabia,1,0,0,0,0,1,bureaucracy,expert,
+SEN,Senegal,3,2,0,0,0,2,,expert,
+SRB,Serbia,47,7,2,2,4,2,,expert,5.0
+SYC,Seychelles,19,18,0,0,0,0,legal,expert,3.0
+SLE,Sierra Leone,4,2,0,0,0,0,infrastructure,expert,
+SGP,Singapore,27,17,0,1,1,2,,expert,5.0
+SVK,Slovakia,36,0,1,2,3,2,,expert,5.0
+SVN,Slovenia,68,3,2,2,4,2,,expert,5.0
+SLB,Solomon Islands,9,8,0,0,0,1,bureaucracy,expert,2.0
+SOM,Somalia,3,2,0,0,0,0,conflict,expert,
+ZAF,South Africa,205,194,1,2,3,2,,expert,4.0
+ESP,Spain,126,64,2,2,4,2,,expert,5.0
+LKA,Sri Lanka,26,22,0,0,0,0,legal,expert,2.0
+SDN,Sudan,1,0,0,0,0,0,conflict,expert,
+SUR,Suriname,41,26,0,0,0,2,,expert,3.0
+SWE,Sweden,22,0,0,2,2,2,,expert,5.0
+CHE,Switzerland,53,1,1,2,3,2,,expert,5.0
+SYR,Syrian Arab Republic,7,2,0,0,0,0,conflict,expert,2.0
+TWN,Taiwan,35,29,1,1,2,2,,literature,3.0
+TJK,Tajikistan,13,5,0,1,1,2,,expert,2.0
+TZA,"Tanzania, United Republic of",98,67,0,1,1,2,,expert,2.0
+THA,Thailand,104,89,0,1,1,1,bureaucracy,expert,3.0
+TGO,Togo,12,3,0,0,0,1,infrastructure,expert,2.0
+TTO,Trinidad and Tobago,25,19,0,0,0,2,,expert,3.0
+TUN,Tunisia,16,0,0,1,1,1,,expert,3.0
+TUR,Turkey,106,41,2,2,4,2,,expert,3.0
+TKM,Turkmenistan,8,2,0,1,1,2,,expert,2.0
+UGA,Uganda,22,6,0,1,1,2,,expert,2.0
+UKR,Ukraine,42,6,0,1,1,0,conflict,expert,4.0
+GBR,United Kingdom,32,0,2,2,4,2,,expert,5.0
+URY,Uruguay,22,5,1,1,2,2,,expert,3.0
+USA,USA,303,256,2,2,4,2,,expert,4.0
+UZB,Uzbekistan,8,2,0,1,1,2,,expert,2.0
+VUT,Vanuatu,2,2,0,0,0,2,,expert,
+VEN,Venezuela,383,367,2,2,4,1,security,expert,4.0
+VNM,Vietnam,35,31,0,0,0,2,,expert,2.0
+VIR,"Virgin Islands, U.S.",4,3,0,0,0,2,,expert,
+YEM,Yemen,2,2,0,0,0,0,conflict,expert,
+ZMB,Zambia,1,0,0,0,0,1,uncertain,literature,
+ZWE,Zimbabwe,6,0,0,0,0,1,uncertain,literature,1.0

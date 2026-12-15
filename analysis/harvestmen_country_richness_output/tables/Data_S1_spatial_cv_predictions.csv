@@ -1,0 +1,569 @@
+model,fold,iso,observed,predicted
+Area only,1,IDN,330,114.96137750968707
+Area only,1,IND,236,133.99143826918367
+Area only,1,MYS,204,63.485556722332916
+Area only,1,MMR,177,80.12382786880075
+Area only,1,NPL,131,47.92094380635368
+Area only,1,PHL,123,61.43071559813806
+Area only,1,CHN,115,197.88654501032508
+Area only,1,JPN,107,65.76509363784677
+Area only,1,THA,104,73.73803742680077
+Area only,1,RUS,93,238.98031943814127
+Area only,1,TWN,35,30.048953938643223
+Area only,1,VNM,35,62.479265363745405
+Area only,1,SGP,27,7.951959503538289
+Area only,1,LKA,26,36.03740223402595
+Area only,1,KGZ,15,52.8940028239954
+Area only,1,TJK,13,47.39847697252354
+Area only,1,BRN,11,15.632883167833455
+Area only,1,KOR,11,42.064067469831905
+Area only,1,MNG,11,107.6342876826797
+Area only,1,PAK,9,84.77683246158291
+Area only,1,BTN,8,30.58651242881139
+Area only,1,PRK,7,45.1692247663863
+Area only,1,BGD,6,46.35599510845481
+Area only,1,LAO,5,56.32052981811204
+Area only,2,BRA,1022,119.87491765699261
+Area only,2,VEN,383,67.66481946106134
+Area only,2,USA,303,122.65762577778406
+Area only,2,MEX,281,82.72576325036539
+Area only,2,COL,219,71.73004230234193
+Area only,2,PER,203,74.38570106768839
+Area only,2,ECU,183,49.02150040650663
+Area only,2,CRI,126,32.78490736108022
+Area only,2,CHL,120,64.77248843850859
+Area only,2,ARG,100,90.24360495428144
+Area only,2,CUB,71,39.26736248008282
+Area only,2,PAN,70,36.05163097226863
+Area only,2,GTM,58,39.58678468716346
+Area only,2,BOL,48,71.29542997048519
+Area only,2,SUR,41,43.87052633985172
+Area only,2,GUY,36,47.03864076417413
+Area only,2,BLZ,28,26.710131740277557
+Area only,2,TTO,25,18.275941678679903
+Area only,2,PRY,23,55.197196926809866
+Area only,2,URY,22,44.84692711312336
+Area only,2,SLV,19,26.06526699883057
+Area only,2,GUF,15,37.157067628934804
+Area only,2,HTI,14,28.0264937923935
+Area only,2,HND,14,40.024024927637115
+Area only,2,PRI,13,21.006648849690446
+Area only,2,JAM,11,22.100742596040217
+Area only,2,DOM,11,32.30747271901307
+Area only,2,MTQ,6,12.433435631658774
+Area only,3,ZAF,205,110.84249554519721
+Area only,3,COD,146,137.64893407297114
+Area only,3,TZA,98,99.40429632033134
+Area only,3,MDG,66,85.93474669026203
+Area only,3,CMR,55,79.97096860820544
+Area only,3,CIV,41,69.71021254396217
+Area only,3,GNQ,31,30.06336238140115
+Area only,3,ETH,29,108.10174258535125
+Area only,3,KEN,28,85.88744799710663
+Area only,3,UGA,22,59.41915731749149
+Area only,3,RWA,20,28.75556797010529
+Area only,3,AGO,20,111.89675512797353
+Area only,3,SYC,19,7.239078996819921
+Area only,3,MOZ,19,95.38850483097822
+Area only,3,GHA,17,62.07808420301962
+Area only,3,GIN,14,63.753811025967515
+Area only,3,TGO,12,37.81399065099771
+Area only,3,STP,11,9.340224561752994
+Area only,3,NAM,11,96.91614303116111
+Area only,3,COG,10,71.4531972559518
+Area only,3,GAB,9,64.81115011806232
+Area only,3,BDI,8,29.158016318754356
+Area only,3,GNB,7,30.089328402694008
+Area only,3,MUS,6,12.037716417037425
+Area only,3,ZWE,6,74.60689405426616
+Area only,3,REU,5,13.0334158236001
+Area only,4,AUS,246,174.2295959449641
+Area only,4,NZL,229,58.65820125806081
+Area only,4,PNG,74,69.87146325873854
+Area only,4,NCL,30,24.808472722054827
+Area only,4,SLB,9,28.463582380700167
+Area only,4,FJI,7,24.804093791452214
+Area only,4,FSM,7,8.659958142417075
+Area only,5,ITA,147,69.22349168775881
+Area only,5,ESP,126,84.35515964535749
+Area only,5,FRA,115,86.79372621310102
+Area only,5,TUR,106,99.26609820326411
+Area only,5,HRV,85,36.96440997559188
+Area only,5,GRC,74,50.62300332470724
+Area only,5,SVN,68,25.146549259748564
+Area only,5,AUT,66,42.7910375878396
+Area only,5,BIH,64,35.746549484071984
+Area only,5,MNE,60,21.599807483517193
+Area only,5,GEO,59,40.10747066538496
+Area only,5,BGR,58,47.45048422594118
+Area only,5,DEU,54,73.71705958449184
+Area only,5,CHE,53,32.420062293363536
+Area only,5,ROU,48,62.97602589454071
+Area only,5,SRB,47,43.096048686933855
+Area only,5,UKR,42,89.19345716808077
+Area only,5,AZE,39,42.81642988934955
+Area only,5,CZE,38,41.72302966616523
+Area only,5,POL,38,70.14402829306962
+Area only,5,CAN,37,248.53206554537644
+Area only,5,HUN,36,44.445677852409425
+Area only,5,SVK,36,34.90951540031179
+Area only,5,NLD,35,30.523602441437486
+Area only,5,ALB,35,28.242931404816908
+Area only,5,PRT,34,44.509107317604276
+Area only,5,BEL,33,29.40492359574914
+Area only,5,MKD,33,27.37416021727517
+Area only,5,GBR,32,64.17928208553451
+Area only,5,LUX,30,11.583044152665826
+Area only,5,IRN,30,131.48202955340815
+Area only,5,DNK,29,32.571004559649644
+Area only,5,DZA,27,151.9470675505263
+Area only,5,NOR,23,74.88162809827418
+Area only,5,MAR,23,80.83798839342967
+Area only,5,SWE,22,78.0975596267639
+Area only,5,IRL,21,39.97661135802298
+Area only,5,KOS,20,19.94568626543607
+Area only,5,KAZ,20,159.29472361579508
+Area only,5,BLR,18,60.071284665286
+Area only,5,LVA,17,38.4738170618014
+Area only,5,FIN,17,69.94418023021034
+Area only,5,TUN,16,54.31327058309752
+Area only,5,ISR,14,25.839512253544232
+Area only,5,EST,12,33.39156514906637
+Area only,5,LTU,10,38.55986543424464
+Area only,5,LBN,8,19.483255519204853
+Area only,5,TKM,8,82.42510201837138
+Area only,5,UZB,8,80.45078723198867
+Area only,5,EGY,7,109.3730061249477
+Area only,5,CYP,7,18.750074877766476
+Area only,5,LBY,7,135.56177756346062
+Area only,5,FRO,7,9.132837660717405
+Area only,5,ARM,7,28.5505282900353
+Area only,5,SYR,7,57.845228228947825
+Area only,5,AFG,7,93.26354384362267
+Area only,5,IRQ,6,80.0000993014698
+Environment,1,IDN,330,92.46871624692109
+Environment,1,IND,236,134.31241011287563
+Environment,1,MYS,204,129.2751562368897
+Environment,1,MMR,177,135.22033101556656
+Environment,1,NPL,131,131.97676906319717
+Environment,1,PHL,123,132.77632531413215
+Environment,1,CHN,115,258.7309896270327
+Environment,1,JPN,107,94.7848135482049
+Environment,1,THA,104,90.91883669097712
+Environment,1,RUS,93,41.12561233415633
+Environment,1,TWN,35,17.34749822516028
+Environment,1,VNM,35,80.4429471906311
+Environment,1,SGP,27,0.9725597328948856
+Environment,1,LKA,26,11.175075707600993
+Environment,1,KGZ,15,17.992961688146487
+Environment,1,TJK,13,29.658975168478243
+Environment,1,BRN,11,5.559325392745724
+Environment,1,KOR,11,119.52117647772785
+Environment,1,MNG,11,17.635614723308493
+Environment,1,PAK,9,37.83117214593612
+Environment,1,BTN,8,131.17064859616576
+Environment,1,PRK,7,65.19256663467269
+Environment,1,BGD,6,45.51315682157573
+Environment,1,LAO,5,74.05386868713454
+Environment,2,BRA,1022,179.65850486863124
+Environment,2,VEN,383,88.79631905657078
+Environment,2,USA,303,215.16858584931265
+Environment,2,MEX,281,83.19943257999643
+Environment,2,COL,219,114.62519781661561
+Environment,2,PER,203,108.90278658428181
+Environment,2,ECU,183,55.512747177561124
+Environment,2,CRI,126,40.31328845247625
+Environment,2,CHL,120,111.70132255774008
+Environment,2,ARG,100,113.57922588234158
+Environment,2,CUB,71,32.29867481462324
+Environment,2,PAN,70,42.61317621394859
+Environment,2,GTM,58,40.52317043059666
+Environment,2,BOL,48,77.911680586997
+Environment,2,SUR,41,53.97945613181621
+Environment,2,GUY,36,59.82357091355762
+Environment,2,BLZ,28,22.85704866265626
+Environment,2,TTO,25,14.947565438742814
+Environment,2,PRY,23,42.58998307844126
+Environment,2,URY,22,51.863432060367124
+Environment,2,SLV,19,19.631394626274183
+Environment,2,GUF,15,45.32472770635883
+Environment,2,HTI,14,22.335592032197525
+Environment,2,HND,14,39.204424350568146
+Environment,2,PRI,13,17.372747261485156
+Environment,2,JAM,11,19.81736758884737
+Environment,2,DOM,11,27.03124786485135
+Environment,2,MTQ,6,9.887243815013552
+Environment,3,ZAF,205,62.4597089190426
+Environment,3,COD,146,214.00186457463286
+Environment,3,TZA,98,104.73746058115692
+Environment,3,MDG,66,88.54237616029864
+Environment,3,CMR,55,115.0604895108181
+Environment,3,CIV,41,82.30374370130033
+Environment,3,GNQ,31,47.93707845693024
+Environment,3,ETH,29,100.32938318943833
+Environment,3,KEN,28,69.92195672752901
+Environment,3,UGA,22,69.6485615451392
+Environment,3,RWA,20,30.423786275242886
+Environment,3,AGO,20,131.82507422575583
+Environment,3,SYC,19,3.8967005438855193
+Environment,3,MOZ,19,98.25615695335395
+Environment,3,GHA,17,67.20041301342836
+Environment,3,GIN,14,88.22111350148505
+Environment,3,TGO,12,37.05333684570222
+Environment,3,STP,11,7.398852400922035
+Environment,3,NAM,11,34.350293188661965
+Environment,3,COG,10,107.1026106598099
+Environment,3,GAB,9,101.20766919005324
+Environment,3,BDI,8,30.632481546545286
+Environment,3,GNB,7,32.288386176702986
+Environment,3,MUS,6,10.47237452702692
+Environment,3,ZWE,6,54.59166108190293
+Environment,3,REU,5,9.779729975266479
+Environment,4,AUS,246,90.75610458518356
+Environment,4,NZL,229,131.476933405436
+Environment,4,PNG,74,173.70324176299022
+Environment,4,NCL,30,19.647133769009535
+Environment,4,SLB,9,70.86060735349264
+Environment,4,FJI,7,36.63817086285747
+Environment,4,FSM,7,23.53226229657535
+Environment,5,ITA,147,45.54181871810823
+Environment,5,ESP,126,48.128828328853835
+Environment,5,FRA,115,59.65204849537728
+Environment,5,TUR,106,56.63562247683598
+Environment,5,HRV,85,23.81979771479222
+Environment,5,GRC,74,26.996575602877183
+Environment,5,SVN,68,16.555900685167572
+Environment,5,AUT,66,27.5599604116095
+Environment,5,BIH,64,22.703704612463834
+Environment,5,MNE,60,13.057151240355171
+Environment,5,GEO,59,25.578546013259103
+Environment,5,BGR,58,22.73886303173296
+Environment,5,DEU,54,40.586400255981424
+Environment,5,CHE,53,20.0562709625884
+Environment,5,ROU,48,31.35874274807041
+Environment,5,SRB,47,22.37003632433653
+Environment,5,UKR,42,40.832762160826036
+Environment,5,AZE,39,16.15109270012756
+Environment,5,CZE,38,17.84001038309478
+Environment,5,POL,38,31.340952288624052
+Environment,5,CAN,37,86.99296761733981
+Environment,5,HUN,36,18.98378908557222
+Environment,5,SVK,36,16.15165681918175
+Environment,5,NLD,35,13.001924518500505
+Environment,5,ALB,35,17.679089749995224
+Environment,5,PRT,34,26.573900110644676
+Environment,5,BEL,33,14.482344275500573
+Environment,5,MKD,33,11.232632879437016
+Environment,5,GBR,32,81.89953027813642
+Environment,5,LUX,30,4.488391374465223
+Environment,5,IRN,30,39.021047436538055
+Environment,5,DNK,29,13.205734458367054
+Environment,5,DZA,27,24.227991839696216
+Environment,5,NOR,23,47.76823130142822
+Environment,5,MAR,23,27.36063636999905
+Environment,5,SWE,22,31.994741729416873
+Environment,5,IRL,21,45.06631372033385
+Environment,5,KOS,20,7.85239200915529
+Environment,5,KAZ,20,39.543747766447105
+Environment,5,BLR,18,25.274519632737807
+Environment,5,LVA,17,14.509083097974054
+Environment,5,FIN,17,24.259466848614256
+Environment,5,TUN,16,14.363461213714842
+Environment,5,ISR,14,5.4210066673410315
+Environment,5,EST,12,11.510100584970042
+Environment,5,LTU,10,14.841215825404309
+Environment,5,LBN,8,7.752815706316325
+Environment,5,TKM,8,14.282829099320127
+Environment,5,UZB,8,17.828649264420033
+Environment,5,EGY,7,6.086091837432733
+Environment,5,CYP,7,8.548942034729025
+Environment,5,LBY,7,11.98760025166411
+Environment,5,FRO,7,6.882274627415406
+Environment,5,ARM,7,9.344897613132137
+Environment,5,SYR,7,16.383294274699843
+Environment,5,AFG,7,33.11646361058309
+Environment,5,IRQ,6,18.350334891879772
+Environment + effort,1,IDN,330,199.51300093105314
+Environment + effort,1,IND,236,107.40694337039915
+Environment + effort,1,MYS,204,101.84487131278362
+Environment + effort,1,MMR,177,105.15217317592813
+Environment + effort,1,NPL,131,105.61292422118154
+Environment + effort,1,PHL,123,100.51602309703475
+Environment + effort,1,CHN,115,211.67456022809245
+Environment + effort,1,JPN,107,122.21734260870407
+Environment + effort,1,THA,104,87.6297188926446
+Environment + effort,1,RUS,93,46.10929600868278
+Environment + effort,1,TWN,35,36.93198637582318
+Environment + effort,1,VNM,35,41.74263046601813
+Environment + effort,1,SGP,27,4.657969338263872
+Environment + effort,1,LKA,26,15.007300280584461
+Environment + effort,1,KGZ,15,15.352668453334749
+Environment + effort,1,TJK,13,19.401326967610146
+Environment + effort,1,BRN,11,9.171966684236526
+Environment + effort,1,KOR,11,41.128245148722584
+Environment + effort,1,MNG,11,15.022971385754238
+Environment + effort,1,PAK,9,17.315097834712482
+Environment + effort,1,BTN,8,21.71759667251397
+Environment + effort,1,PRK,7,13.672270497460426
+Environment + effort,1,BGD,6,24.019298726107756
+Environment + effort,1,LAO,5,39.37213472599969
+Environment + effort,2,BRA,1022,356.31561819425286
+Environment + effort,2,VEN,383,255.47437347445228
+Environment + effort,2,USA,303,156.38338610783546
+Environment + effort,2,MEX,281,191.8465397373064
+Environment + effort,2,COL,219,281.2679520210718
+Environment + effort,2,PER,203,181.56478677436198
+Environment + effort,2,ECU,183,150.40255725736307
+Environment + effort,2,CRI,126,64.36486859268076
+Environment + effort,2,CHL,120,97.33645145980482
+Environment + effort,2,ARG,100,134.9146444221199
+Environment + effort,2,CUB,71,43.16820192812631
+Environment + effort,2,PAN,70,64.22911609257446
+Environment + effort,2,GTM,58,61.70369575826103
+Environment + effort,2,BOL,48,27.27970234618243
+Environment + effort,2,SUR,41,27.14844283360972
+Environment + effort,2,GUY,36,28.539399925859918
+Environment + effort,2,BLZ,28,40.43721845523618
+Environment + effort,2,TTO,25,11.686457350989262
+Environment + effort,2,PRY,23,49.71820920761932
+Environment + effort,2,URY,22,39.45831718065684
+Environment + effort,2,SLV,19,17.50660295260954
+Environment + effort,2,GUF,15,23.20843202425803
+Environment + effort,2,HTI,14,16.674186721336078
+Environment + effort,2,HND,14,26.90934614664569
+Environment + effort,2,PRI,13,13.785648413702171
+Environment + effort,2,JAM,11,15.369867469978438
+Environment + effort,2,DOM,11,17.869554904968115
+Environment + effort,2,MTQ,6,9.551887025846126
+Environment + effort,3,ZAF,205,105.87590536417035
+Environment + effort,3,COD,146,132.46238237558705
+Environment + effort,3,TZA,98,76.07738580043278
+Environment + effort,3,MDG,66,67.87751747905065
+Environment + effort,3,CMR,55,92.4347608850562
+Environment + effort,3,CIV,41,83.50923712443245
+Environment + effort,3,GNQ,31,22.909334672047823
+Environment + effort,3,ETH,29,85.82948669171084
+Environment + effort,3,KEN,28,71.9230859011919
+Environment + effort,3,UGA,22,60.30947218316851
+Environment + effort,3,RWA,20,28.5226772617621
+Environment + effort,3,AGO,20,37.66416452985648
+Environment + effort,3,SYC,19,6.870223521094864
+Environment + effort,3,MOZ,19,38.40800842225529
+Environment + effort,3,GHA,17,37.134163879667305
+Environment + effort,3,GIN,14,41.37938740210829
+Environment + effort,3,TGO,12,24.482834798972906
+Environment + effort,3,STP,11,7.33561135434834
+Environment + effort,3,NAM,11,15.008087617752572
+Environment + effort,3,COG,10,34.92684586739261
+Environment + effort,3,GAB,9,36.63527151543535
+Environment + effort,3,BDI,8,29.311499035866834
+Environment + effort,3,GNB,7,24.714648956718253
+Environment + effort,3,MUS,6,7.461548618279645
+Environment + effort,3,ZWE,6,22.366930039681208
+Environment + effort,3,REU,5,6.269396853126298
+Environment + effort,4,AUS,246,163.81228404108003
+Environment + effort,4,NZL,229,93.69565869951296
+Environment + effort,4,PNG,74,43.393293206584985
+Environment + effort,4,NCL,30,30.693223189223836
+Environment + effort,4,SLB,9,27.924310821673316
+Environment + effort,4,FJI,7,19.25300234263625
+Environment + effort,4,FSM,7,14.488245172010998
+Environment + effort,5,ITA,147,97.04460479939773
+Environment + effort,5,ESP,126,113.33764557346669
+Environment + effort,5,FRA,115,111.85852179677248
+Environment + effort,5,TUR,106,119.48235101282674
+Environment + effort,5,HRV,85,52.123492007115566
+Environment + effort,5,GRC,74,66.51809773020665
+Environment + effort,5,SVN,68,59.16210798223213
+Environment + effort,5,AUT,66,73.9519351163548
+Environment + effort,5,BIH,64,51.2322808119183
+Environment + effort,5,MNE,60,38.99241067554428
+Environment + effort,5,GEO,59,74.74923737521017
+Environment + effort,5,BGR,58,66.84180212475096
+Environment + effort,5,DEU,54,78.06554675989418
+Environment + effort,5,CHE,53,54.0147628925351
+Environment + effort,5,ROU,48,64.79550350039639
+Environment + effort,5,SRB,47,67.3892000978441
+Environment + effort,5,UKR,42,18.156035914444463
+Environment + effort,5,AZE,39,59.41074539270243
+Environment + effort,5,CZE,38,50.48174650726
+Environment + effort,5,POL,38,61.03785442208518
+Environment + effort,5,CAN,37,84.13754646678274
+Environment + effort,5,HUN,36,43.98271628058157
+Environment + effort,5,SVK,36,44.4219099974494
+Environment + effort,5,NLD,35,30.948787055668184
+Environment + effort,5,ALB,35,16.804781300035305
+Environment + effort,5,PRT,34,65.45216476909876
+Environment + effort,5,BEL,33,43.80759956791107
+Environment + effort,5,MKD,33,11.566914832723798
+Environment + effort,5,GBR,32,98.29886793466972
+Environment + effort,5,LUX,30,21.262864274883132
+Environment + effort,5,IRN,30,29.820798400873723
+Environment + effort,5,DNK,29,35.937101554648464
+Environment + effort,5,DZA,27,6.442437722553933
+Environment + effort,5,NOR,23,72.42416617816302
+Environment + effort,5,MAR,23,24.641481099767166
+Environment + effort,5,SWE,22,44.81763365720013
+Environment + effort,5,IRL,21,61.243850733897446
+Environment + effort,5,KOS,20,3.116457029363753
+Environment + effort,5,KAZ,20,17.63146238793782
+Environment + effort,5,BLR,18,3.903022323362331
+Environment + effort,5,LVA,17,2.807316050015287
+Environment + effort,5,FIN,17,40.56448788340798
+Environment + effort,5,TUN,16,16.596985743225428
+Environment + effort,5,ISR,14,3.425938204274814
+Environment + effort,5,EST,12,21.971974988304815
+Environment + effort,5,LTU,10,8.883015795438215
+Environment + effort,5,LBN,8,3.9134123313862244
+Environment + effort,5,TKM,8,12.406215668366674
+Environment + effort,5,UZB,8,13.90204063156502
+Environment + effort,5,EGY,7,2.3607218436563104
+Environment + effort,5,CYP,7,13.252288466585638
+Environment + effort,5,LBY,7,11.018060450978435
+Environment + effort,5,FRO,7,22.900282263572063
+Environment + effort,5,ARM,7,3.1791231975512195
+Environment + effort,5,SYR,7,5.47524902661899
+Environment + effort,5,AFG,7,7.5609956103998845
+Environment + effort,5,IRQ,6,6.589167250830703
+Environment + effort + spatial field,1,IDN,330,198.97374671723642
+Environment + effort + spatial field,1,IND,236,104.72814383005917
+Environment + effort + spatial field,1,MYS,204,95.25489085530994
+Environment + effort + spatial field,1,MMR,177,100.55004829213652
+Environment + effort + spatial field,1,NPL,131,96.19543447365147
+Environment + effort + spatial field,1,PHL,123,100.3453513855707
+Environment + effort + spatial field,1,CHN,115,198.39292623010607
+Environment + effort + spatial field,1,JPN,107,123.26506017027602
+Environment + effort + spatial field,1,THA,104,83.19117568553938
+Environment + effort + spatial field,1,RUS,93,48.75481320524991
+Environment + effort + spatial field,1,TWN,35,37.416469773710155
+Environment + effort + spatial field,1,VNM,35,40.41343837682218
+Environment + effort + spatial field,1,SGP,27,4.4907869241862395
+Environment + effort + spatial field,1,LKA,26,14.82670590044346
+Environment + effort + spatial field,1,KGZ,15,14.515036357982833
+Environment + effort + spatial field,1,TJK,13,18.2125185928988
+Environment + effort + spatial field,1,BRN,11,8.980388155124343
+Environment + effort + spatial field,1,KOR,11,38.69634558875439
+Environment + effort + spatial field,1,MNG,11,14.30753178056823
+Environment + effort + spatial field,1,PAK,9,16.936008844810022
+Environment + effort + spatial field,1,BTN,8,19.923077626327874
+Environment + effort + spatial field,1,PRK,7,12.955586996247556
+Environment + effort + spatial field,1,BGD,6,22.88776781544433
+Environment + effort + spatial field,1,LAO,5,37.97262749802841
+Environment + effort + spatial field,2,BRA,1022,112.14907916997022
+Environment + effort + spatial field,2,VEN,383,58.21364938236524
+Environment + effort + spatial field,2,USA,303,58.51756114452829
+Environment + effort + spatial field,2,MEX,281,48.06538737094442
+Environment + effort + spatial field,2,COL,219,64.32277577220398
+Environment + effort + spatial field,2,PER,203,47.690638118592176
+Environment + effort + spatial field,2,ECU,183,34.47169611795332
+Environment + effort + spatial field,2,CRI,126,14.545141047067748
+Environment + effort + spatial field,2,CHL,120,49.62285425366627
+Environment + effort + spatial field,2,ARG,100,65.20877350181757
+Environment + effort + spatial field,2,CUB,71,10.213298448295756
+Environment + effort + spatial field,2,PAN,70,14.48434150375897
+Environment + effort + spatial field,2,GTM,58,14.439874704436063
+Environment + effort + spatial field,2,BOL,48,9.789201719629402
+Environment + effort + spatial field,2,SUR,41,7.927811824825289
+Environment + effort + spatial field,2,GUY,36,8.12602103893044
+Environment + effort + spatial field,2,BLZ,28,9.003382163836921
+Environment + effort + spatial field,2,TTO,25,2.974368126845378
+Environment + effort + spatial field,2,PRY,23,18.909945665967165
+Environment + effort + spatial field,2,URY,22,19.21618746653916
+Environment + effort + spatial field,2,SLV,19,4.118664252919016
+Environment + effort + spatial field,2,GUF,15,6.980406166990475
+Environment + effort + spatial field,2,HTI,14,4.179627452767429
+Environment + effort + spatial field,2,HND,14,6.628454555039279
+Environment + effort + spatial field,2,PRI,13,3.5055292836388356
+Environment + effort + spatial field,2,JAM,11,3.707795978080711
+Environment + effort + spatial field,2,DOM,11,4.589319101892977
+Environment + effort + spatial field,2,MTQ,6,2.393039359270981
+Environment + effort + spatial field,3,ZAF,205,85.2868623195105
+Environment + effort + spatial field,3,COD,146,149.21958560813266
+Environment + effort + spatial field,3,TZA,98,74.08602262463192
+Environment + effort + spatial field,3,MDG,66,68.96941836545824
+Environment + effort + spatial field,3,CMR,55,113.1821721342553
+Environment + effort + spatial field,3,CIV,41,95.45771885920148
+Environment + effort + spatial field,3,GNQ,31,27.51907206147856
+Environment + effort + spatial field,3,ETH,29,87.01741850776983
+Environment + effort + spatial field,3,KEN,28,68.54589501450721
+Environment + effort + spatial field,3,UGA,22,62.550726350235536
+Environment + effort + spatial field,3,RWA,20,27.752185547370203
+Environment + effort + spatial field,3,AGO,20,39.96662682689529
+Environment + effort + spatial field,3,SYC,19,5.922934604840421
+Environment + effort + spatial field,3,MOZ,19,35.661815890315545
+Environment + effort + spatial field,3,GHA,17,43.915361918663216
+Environment + effort + spatial field,3,GIN,14,48.0332081373444
+Environment + effort + spatial field,3,TGO,12,28.5467906998872
+Environment + effort + spatial field,3,STP,11,9.03012082137009
+Environment + effort + spatial field,3,NAM,11,13.033726189958287
+Environment + effort + spatial field,3,COG,10,42.23739465870176
+Environment + effort + spatial field,3,GAB,9,44.38814514728074
+Environment + effort + spatial field,3,BDI,8,28.604015387180297
+Environment + effort + spatial field,3,GNB,7,26.068706193948465
+Environment + effort + spatial field,3,MUS,6,7.122724379212658
+Environment + effort + spatial field,3,ZWE,6,20.1763333785186
+Environment + effort + spatial field,3,REU,5,5.779811901162277
+Environment + effort + spatial field,4,AUS,246,165.86467981738542
+Environment + effort + spatial field,4,NZL,229,79.64148257646944
+Environment + effort + spatial field,4,PNG,74,46.2150676007262
+Environment + effort + spatial field,4,NCL,30,29.978575171349057
+Environment + effort + spatial field,4,SLB,9,27.10320926207446
+Environment + effort + spatial field,4,FJI,7,18.862236539640275
+Environment + effort + spatial field,4,FSM,7,12.391446493238792
+Environment + effort + spatial field,5,ITA,147,97.04144966991277
+Environment + effort + spatial field,5,ESP,126,113.33363307367848
+Environment + effort + spatial field,5,FRA,115,111.85485907796362
+Environment + effort + spatial field,5,TUR,106,119.48073058416206
+Environment + effort + spatial field,5,HRV,85,52.12212589303753
+Environment + effort + spatial field,5,GRC,74,66.5163886384624
+Environment + effort + spatial field,5,SVN,68,59.160840509631136
+Environment + effort + spatial field,5,AUT,66,73.95010947452401
+Environment + effort + spatial field,5,BIH,64,51.23098685746251
+Environment + effort + spatial field,5,MNE,60,38.991553318559944
+Environment + effort + spatial field,5,GEO,59,74.7494920688945
+Environment + effort + spatial field,5,BGR,58,66.84041524784526
+Environment + effort + spatial field,5,DEU,54,78.06351962776607
+Environment + effort + spatial field,5,CHE,53,54.0133598352745
+Environment + effort + spatial field,5,ROU,48,64.79419271068939
+Environment + effort + spatial field,5,SRB,47,67.38761760779546
+Environment + effort + spatial field,5,UKR,42,18.155814908213863
+Environment + effort + spatial field,5,AZE,39,59.411496214129386
+Environment + effort + spatial field,5,CZE,38,50.48065234463668
+Environment + effort + spatial field,5,POL,38,61.03663330649726
+Environment + effort + spatial field,5,CAN,37,84.1378514082807
+Environment + effort + spatial field,5,HUN,36,43.98175002381871
+Environment + effort + spatial field,5,SVK,36,44.421037333342376
+Environment + effort + spatial field,5,NLD,35,30.948077665033946
+Environment + effort + spatial field,5,ALB,35,16.80439750469702
+Environment + effort + spatial field,5,PRT,34,65.45018215790064
+Environment + effort + spatial field,5,BEL,33,43.80658279636097
+Environment + effort + spatial field,5,MKD,33,11.566671163690641
+Environment + effort + spatial field,5,GBR,32,98.29778702813677
+Environment + effort + spatial field,5,LUX,30,21.262466138009994
+Environment + effort + spatial field,5,IRN,30,29.821580860131032
+Environment + effort + spatial field,5,DNK,29,35.936479391467174
+Environment + effort + spatial field,5,DZA,27,6.44205785952466
+Environment + effort + spatial field,5,NOR,23,72.4233077221671
+Environment + effort + spatial field,5,MAR,23,24.640686596381453
+Environment + effort + spatial field,5,SWE,22,44.81704233172973
+Environment + effort + spatial field,5,IRL,21,61.243338664238706
+Environment + effort + spatial field,5,KOS,20,3.1164010104170776
+Environment + effort + spatial field,5,KAZ,20,17.631884587409978
+Environment + effort + spatial field,5,BLR,18,3.9029807110906862
+Environment + effort + spatial field,5,LVA,17,2.8072919597014256
+Environment + effort + spatial field,5,FIN,17,40.56415604851008
+Environment + effort + spatial field,5,TUN,16,16.59638954574299
+Environment + effort + spatial field,5,ISR,14,3.425919625462764
+Environment + effort + spatial field,5,EST,12,21.971772232246703
+Environment + effort + spatial field,5,LTU,10,8.88291360887685
+Environment + effort + spatial field,5,LBN,8,3.913402206995692
+Environment + effort + spatial field,5,TKM,8,12.406642250855317
+Environment + effort + spatial field,5,UZB,8,13.902530635513674
+Environment + effort + spatial field,5,EGY,7,2.360591473457545
+Environment + effort + spatial field,5,CYP,7,13.252115870862484
+Environment + effort + spatial field,5,LBY,7,11.017350907207454
+Environment + effort + spatial field,5,FRO,7,22.900037399936252
+Environment + effort + spatial field,5,ARM,7,3.1791610406673456
+Environment + effort + spatial field,5,SYR,7,5.475247543932852
+Environment + effort + spatial field,5,AFG,7,7.561330221944852
+Environment + effort + spatial field,5,IRQ,6,6.589175979005208

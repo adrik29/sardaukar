@@ -1,34 +1,33 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use SARDAUKAR, please cite it as below."
 title: "SARDAUKAR: Species–Area Richness Dashboard — Analysing Undersampling in Kury's Arachnid Records"
 abstract: >-
-  An interactive HTML/D3 dashboard for exploring the species–area relationship and
-  the environmental determinants of world Opiliones richness at country level, built
-  on data from the World Catalogue of Opiliones (WCO-Lite). Version 3.7 disambiguates
-  the point tooltip, which now reports two clearly labelled predictions: the
-  single-variable prediction of the curve currently drawn (matching the plotted
-  residual) and the full five-variable model prediction (Table 1). Analyses, data and
-  the full model (insularity included, R2 ~ 0.65) are unchanged from v3.6.
+  An interactive, standalone HTML application for exploring the global,
+  country-level diversity of harvestmen (Arachnida: Opiliones). It fits the
+  species–area relationship and multivariate richness models in the browser
+  and lets the user explore how environmental variables and an explicit
+  research-effort rubric shape the recorded richness of each country.
 type: software
 authors:
   - family-names: Kury
-    given-names: Adriano B.
-    affiliation: "Museu Nacional, Universidade Federal do Rio de Janeiro"
-version: "3.7"
-date-released: 2026-06-26
+    given-names: Adriano Brilhante
+    orcid: "https://orcid.org/0000-0002-8334-6204"
+    affiliation: "Departamento de Invertebrados, Museu Nacional/Universidade Federal do Rio de Janeiro, Brazil"
+version: "4.0"
+date-released: 2026-12-15
 license: MIT
-keywords:
-  - Opiliones
-  - harvestmen
-  - species-area relationship
-  - macroecology
-  - biodiversity
-  - WCO-Lite
+repository-code: "https://github.com/adrik29/sardaukar"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.20838413
     description: "Concept DOI (always resolves to the latest version)"
-# version DOI for v3.7: uncomment and fill after the Zenodo release is minted
-# - type: doi
-#   value: 10.5281/zenodo.XXXXXXX
-#   description: "Version DOI for v3.7"
+keywords:
+  - Opiliones
+  - harvestmen
+  - Arachnida
+  - species–area relationship
+  - biodiversity
+  - macroecology
+  - sampling effort
+  - Linnean shortfall
+  - Wallacean shortfall

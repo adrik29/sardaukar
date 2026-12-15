@@ -1,0 +1,10 @@
+model,R2,adjR2,AIC,n
+area only,0.226,0.221,169.7,142
+area+rugg+precip+temp,0.427,0.41,133.0,142
+environment (+insularity),0.43,0.404,136.3,142
+env + local specialist,0.572,0.549,97.7,142
+env + continuity,0.746,0.732,23.7,142
+FULL: env + local + continuity,0.752,0.737,22.1,142
+env + local + continuity + access,0.754,0.738,22.8,142
+"env + effort index (0-4, local+continuity)",0.712,0.697,41.3,142
+env + v3.9 ordinal score,0.745,0.732,23.9,142

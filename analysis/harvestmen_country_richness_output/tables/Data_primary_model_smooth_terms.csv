@@ -1,0 +1,3 @@
+term,edf,reference_df,chi_square,p_value
+"te(temperature_z,log_precipitation_z)",2.7343379027618147,15,110.34179313122733,0
+"s(x_sphere,y_sphere,z_sphere)",6.500541022065455,33,11.284319090216032,0.04289728467645293

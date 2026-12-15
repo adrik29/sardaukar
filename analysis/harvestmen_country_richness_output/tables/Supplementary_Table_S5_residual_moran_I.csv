@@ -1,0 +1,4 @@
+model,Moran_I,permutation_p,n_permutations
+Environment,0.042940468476786536,0.244,999
+Environment + effort,0.012195348802449263,0.642,999
+Environment + effort + spatial field,-0.052989660429575404,0.28200000000000003,999

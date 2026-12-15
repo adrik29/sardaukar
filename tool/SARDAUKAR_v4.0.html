@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<!-- SARDAUKAR v4.0 — 142 countries. Species/endemism from Faucherium (2026-11-04); research effort = explicit rubric (local specialist, collecting continuity, access). Formal count-model results from the R analysis, revision 2 (2026-12-03). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARDAUKAR · Opiliones macroecology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+  :root{
+    --tijolo:#9B3B27;--tijolo-claro:#C25A3E;--ambar:#C8862A;--ambar-claro:#E0A94C;
+    --musgo:#5C6B3C;--musgo-claro:#7E8E54;--aubergine:#5A3A52;
+    --tinta:#2B2420;--tinta-suave:#6B5F56;--papel:#F6F1E8;--papel-fundo:#EFE8DA;
+    --linha:#D9CEBC;--branco:#FCFAF5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--papel-fundo);color:var(--tinta);line-height:1.6;padding:32px 20px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tijolo);margin-bottom:8px}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:34px;line-height:1.1;margin-bottom:8px;letter-spacing:-.01em}
+  .sub{font-size:15px;color:var(--tinta-suave);max-width:64ch}
+  .card{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:20px 22px;margin-top:20px}
+  .controls{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
+  .ctl{display:flex;flex-direction:column;gap:6px}
+  .ctl label{font-size:12px;font-weight:500;color:var(--tinta-suave)}
+  select{font-family:'DM Sans';font-size:14px;padding:8px 12px;border-radius:9px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer;min-width:150px;transition:border-color .15s}
+  select:hover{border-color:var(--ambar)}
+  select:focus{outline:none;border-color:var(--tijolo);box-shadow:0 0 0 3px rgba(155,59,39,.12)}
+  .toggles{display:flex;gap:10px;flex-wrap:wrap}
+  .tog{font-family:'DM Sans';font-size:13px;font-weight:500;padding:8px 14px;border-radius:9px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta-suave);cursor:pointer;transition:all .15s}
+  .tog:hover{border-color:var(--ambar);color:var(--tinta)}
+  .tog.on{background:var(--tijolo);border-color:var(--tijolo);color:var(--branco)}
+  .modelrow{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--tinta-suave);flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--linha);border-radius:9px;overflow:hidden}
+  .seg button{font-family:'DM Sans';font-size:13px;font-weight:500;padding:7px 14px;border:none;background:var(--papel);color:var(--tinta-suave);cursor:pointer;transition:all .12s}
+  .seg button.on{background:var(--musgo);color:var(--branco)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px;font-size:13px}
+  .legend span{display:flex;align-items:center;gap:6px;color:var(--tinta-suave)}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  #chart{width:100%;margin-top:6px}
+  .params{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .pcard{background:var(--papel);border-radius:10px;padding:10px 13px;border-left:3px solid var(--linha)}
+  .pcard .gname{font-weight:700;font-size:13px;margin-bottom:2px}
+  .pcard .pstats{font-size:12.5px;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+  .warn{color:var(--tijolo);font-weight:500}
+  .hint{margin-top:14px;font-size:13px;color:var(--tinta-suave);font-style:italic;padding:10px 14px;background:var(--papel);border-radius:9px;border-left:3px solid var(--ambar)}
+  .regbox{margin-top:20px;background:var(--papel);border-radius:12px;padding:16px 18px;border-left:3px solid var(--musgo)}
+  .regbox h3{font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin-bottom:4px;color:var(--musgo)}
+  .regbox .rsub{font-size:12.5px;color:var(--tinta-suave);margin-bottom:12px}
+  .regtable{width:100%;border-collapse:collapse;font-size:13px}
+  .regtable th{text-align:left;font-weight:500;color:var(--tinta-suave);padding:6px 8px;border-bottom:1px solid var(--linha);font-size:12px}
+  .regtable td{padding:6px 8px;border-bottom:1px solid rgba(217,206,188,.5);font-variant-numeric:tabular-nums}
+  .regtable tr.best td{background:rgba(92,107,60,.10);font-weight:500}
+  .ptitle{font-weight:700;font-size:13.5px;margin:18px 0 6px;color:var(--tinta)}
+  .pnote{font-size:12px;color:var(--tinta-suave);margin-top:6px}
+  #pm-countries th{position:sticky;top:0;background:var(--branco)}
+  .bar{display:inline-block;height:8px;border-radius:4px;background:var(--musgo);vertical-align:middle}
+  .axis-label{font-family:'DM Sans';font-size:12px;font-weight:500;fill:var(--tinta-suave)}
+  .tick-label{font-family:'DM Sans';font-size:11px;fill:var(--tinta-suave)}
+  .iso-label{font-family:'DM Sans';font-size:9.5px;font-weight:500}
+  .eqn{font-family:'Fraunces',serif;font-style:italic}
+  footer{margin-top:22px;font-size:12px;color:var(--tinta-suave);text-align:center}
+  footer code{font-family:ui-monospace,monospace;background:var(--papel);padding:1px 6px;border-radius:5px}
+  @media(max-width:560px){h1{font-size:26px}body{padding:20px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Opiliones · macroecology</div>
+  <h1>SARDAUKAR — richness by country</h1>
+  <p class="sub">Opiliones richness by country against area, climate, relief and research effort. Group and switch the axis live; the exploratory regression panel below shows how much environment explains, and how much more is explained by how thoroughly each country has been studied. The panel <a href="#paper-box" style="color:var(--tijolo)">Formal analysis of the paper</a> gives the results of the count models fitted in R that are reported in the manuscript.</p>
+
+  <div class="card">
+    <div class="controls">
+      <div class="ctl">
+        <label for="xaxis">X axis</label>
+        <select id="xaxis">
+          <option value="area">Area (km²)</option>
+          <option value="precip">Precipitation (mm/yr)</option>
+          <option value="rugged">Terrain ruggedness (m)</option>
+          <option value="temp">Mean temperature (°C)</option>
+          <option value="effort">Research-effort index (0–4)</option>
+          <option value="contin">Collecting continuity (0–2)</option>
+          <option value="local">Local specialist (0–2)</option>
+          <option value="predicted">Full-model prediction (exploratory linear)</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="groupby">Group by</label>
+        <select id="groupby">
+          <option value="climate">Climate</option>
+          <option value="insularity">Insularity</option>
+          <option value="climate_insularity">Climate × Insularity</option>
+          <option value="none">Single curve</option>
+        </select>
+      </div>
+      <div class="toggles">
+        <button class="tog" id="t-resid">Residuals</button>
+        <button class="tog" id="t-endem">Endemism</button>
+        <button class="tog" id="t-labels">Outliers only</button>
+        <button class="tog" id="t-effortpred" title="Include research effort (local specialist + collecting continuity) in the model that generates the prediction and residuals">Effort in prediction</button>
+      </div>
+    </div>
+
+    <div class="modelrow">
+      <span>Curve model:</span>
+      <span class="seg">
+        <button id="m-arr" class="on">Arrhenius (power)</button>
+        <button id="m-gle">Gleason (semi-log)</button>
+      </span>
+      <span id="eqn" class="eqn">S = c · A&#x1D22;</span>
+    </div>
+
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <div class="params" id="params"></div>
+    <div class="hint" id="hint"></div>
+
+    <div class="regbox">
+      <h3>Multiple regression (exploratory)</h3>
+      <div class="rsub">Computed live in your browser by ordinary least squares on log<sub>10</sub> richness. It is a quick, interactive approximation that shows the general pattern; it is <b>not</b> the analysis reported in the paper, which models richness as a count (next panel). Nested models, log–log (except temperature, entered linearly because it takes negative values), all countries. Insularity enters as dummy variables (Continental = reference). R² = fraction of variance explained; lower AIC = better model (penalises complexity). Bar = R².</div>
+      <table class="regtable" id="regtable">
+        <thead><tr><th>Model</th><th>R²</th><th>adj. R²</th><th>AIC</th><th>n</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:14px">
+        <button class="tog" id="export-table" title="Download the per-country observed/predicted table (the residual table) as CSV">⬇ Export residual table (CSV)</button>
+      </div>
+    </div>
+
+    <div class="regbox" id="paper-box" style="margin-top:22px;border-left-color:var(--tijolo)">
+      <h3 style="color:var(--tijolo)">Formal analysis of the paper — negative-binomial count models</h3>
+      <div class="rsub">These are the results reported in the accompanying manuscript. They were computed in R (script, input data and all outputs in the <code>analysis/</code> folder of this release), not in this page, and do not change with the controls above. Recorded richness is modelled as a count with a negative-binomial generalized additive model (mgcv): log area, log terrain ruggedness, a joint temperature × precipitation surface, insularity, and the two research-effort axes entered separately (local specialist and collecting continuity, 0–2 each); the full model adds a smooth spatial field on country coordinates. Models are compared by five-fold spatially blocked cross-validation: each geographic block is predicted by a model fitted without it.</div>
+
+      <div class="ptitle">Out-of-block prediction error</div>
+      <table class="regtable" id="pm-cv">
+        <thead><tr><th>Model</th><th>RMSE (log)</th><th>MAE (log)</th><th>RMSE</th><th>MAE</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pnote">Lower is better. Log-scale errors weight proportional errors equally across countries; count-scale errors are dominated by the richest countries (above all Brazil). Models ordered by log-scale RMSE.</div>
+
+      <div class="ptitle">Coefficients of the full model (environment + effort + spatial field)</div>
+      <table class="regtable" id="pm-coef">
+        <thead><tr><th>Term</th><th>β (95% CI)</th><th>Rate ratio (95% CI)</th><th>p</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pnote" id="pm-fit"></div>
+
+      <div class="ptitle">How research effort is coded</div>
+      <table class="regtable" id="pm-coding">
+        <thead><tr><th>Effort coding (no spatial field)</th><th>AIC</th><th>ΔAIC</th><th>Deviance expl.</th><th>CV RMSE (log)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pnote">The two axes are entered separately because their sum (the 0–4 index used in the plots of this page) forces them to share one slope, which the data reject.</div>
+
+      <div class="ptitle">Residual spatial autocorrelation</div>
+      <table class="regtable" id="pm-moran">
+        <thead><tr><th>Model</th><th>Moran's I</th><th>p (999 permutations)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pnote">Pearson residuals, six nearest neighbours.</div>
+
+      <div class="ptitle">Observed vs. fitted richness, country by country</div>
+      <div class="modelrow" style="margin-top:6px">
+        <span>Fitted by:</span>
+        <span class="seg" id="pm-seg">
+          <button data-k="0">Environment</button>
+          <button data-k="1" class="on">Environment + effort</button>
+          <button data-k="2">+ spatial field</button>
+        </span>
+      </div>
+      <div id="pm-chart"></div>
+      <div class="hint">Points above the diagonal have more recorded species than the model fits; points below, fewer. The ratio observed / fitted is descriptive: it is not an estimate of how many species remain to be found. Click a column header to sort.</div>
+      <div style="max-height:340px;overflow-y:auto;margin-top:12px;border:1px solid var(--linha);border-radius:9px">
+        <table class="regtable" id="pm-countries">
+          <thead><tr><th data-s="country" style="cursor:pointer">Country</th><th data-s="obs" style="cursor:pointer">Observed</th><th data-s="fit" style="cursor:pointer">Fitted</th><th data-s="ratio" style="cursor:pointer">Obs / fitted ▼</th><th>Continuity</th><th>Local</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px">
+        <button class="tog" id="pm-export" title="Download observed and fitted richness under the three count models">⬇ Export fitted values (CSV)</button>
+      </div>
+    </div>
+
+    <div class="regbox" style="margin-top:22px">
+      <div class="gname" style="color:#5C6B3C;font-weight:600;margin-bottom:2px">PCA biplot — environmental space</div>
+      <div class="rsub">Principal-component analysis of the five standardized environmental variables (log area, log ruggedness, log precipitation, temperature, forest %). Each point is a country positioned by its first two principal components; arrows show how each variable loads onto the axes (near-parallel arrows = correlated variables). Insularity is not in the PCA — it is one of the colour options. PC1 and PC2 together capture <span id="pca-var">…</span> of the environmental variation.</div>
+      <div class="toggles" style="margin:10px 0">
+        <button class="tog on" id="pca-clim">Colour: climate</button>
+        <button class="tog" id="pca-climins">Colour: climate × insul.</button>
+        <button class="tog" id="pca-insul">Colour: insularity</button>
+        <button class="tog" id="pca-resid">Colour: residual</button>
+        <button class="tog" id="pca-effort">Colour: research effort</button>
+        <span style="margin:0 6px;color:var(--linha)">|</span>
+        <button class="tog" id="pca-includeeffort" title="Add research effort as a sixth variable in the PCA computation">Include effort in PCA</button>
+      </div>
+      <div id="pca-chart"></div>
+      <div id="pca-legend" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px"></div>
+      <div class="hint" id="pca-hint" style="margin-top:6px"></div>
+    </div>
+
+    <div class="regbox" style="margin-top:22px">
+      <div class="gname" style="color:#5C6B3C;font-weight:600;margin-bottom:2px">Free scatter — any variable vs any variable</div>
+      <div class="rsub">Pick any variable for each axis to explore relationships directly. Log axes are applied automatically to area, ruggedness, precipitation and richness. The Pearson correlation (r) of the plotted pair is shown.</div>
+      <div class="toggles" style="margin:10px 0;align-items:center">
+        <span style="font-size:12px;color:var(--tinta-suave)">Y:</span> <select id="fs-y"></select>
+        <span style="font-size:12px;color:var(--tinta-suave);margin-left:10px">X:</span> <select id="fs-x"></select>
+        <span id="fs-r" style="margin-left:14px;font-size:13px;font-weight:600;color:#8A3D2E"></span>
+      </div>
+      <div id="fs-chart"></div>
+      <div id="fs-legend" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px"></div>
+    </div>
+
+    <div class="regbox" style="margin-top:22px">
+      <div class="gname" style="color:#5C6B3C;font-weight:600;margin-bottom:2px">Model builder — toggle predictors</div>
+      <div class="rsub">Switch predictors on and off to see how each affects the model of log richness. Compare, for instance, environmental variables alone against the same set plus research effort. R² and adjusted R² update live.</div>
+      <div class="toggles" id="mb-toggles" style="margin:10px 0"></div>
+      <div id="mb-result" style="font-size:13px;line-height:1.7"></div>
+      <div class="hint" style="margin-top:6px">Research effort is a human, not environmental, predictor: the jump in R² when local specialist and collecting continuity are added measures how much recorded richness reflects study effort rather than nature. Access describes present-day conditions and adds nothing to the model of accumulated richness.</div>
+    </div>
+
+    <div class="regbox" style="margin-top:22px">
+      <div class="gname" style="color:#5C6B3C;font-weight:600;margin-bottom:2px">Correlation matrix</div>
+      <div class="rsub">Pearson correlation between all variables (log-transformed where appropriate). Blue = positive, red = negative, intensity = strength. This is the quickest way to see which variables carry shared signal.</div>
+      <div id="cm-chart" style="margin-top:10px;overflow-x:auto"></div>
+    </div>
+  </div>
+
+  <footer>
+    Reads <code>SARDAUKAR_data.csv</code> from the same folder (falls back to an embedded copy). Columns: iso, country, species, endemic, climate, insularity, ruggedness_m, area_km2, precip_mm, temp_c, forest_pct, local_specialist, collecting_continuity, access, access_reason, research_effort, research_effort_v39.
+    <br><span style="opacity:.7">SARDAUKAR v4.0 · 142 countries · research-effort rubric · count models from the R analysis (revision 2, December 2026)</span>
+    <br><span style="opacity:.55;font-style:italic">SARDAUKAR — Species–Area Richness Dashboard: Analysing Undersampling in Kury's Arachnid Records</span>
+  </footer>
+</div>
+
+<script>
+const EMBEDDED_CSV=`iso,country,species,endemic,climate,insularity,ruggedness_m,area_km2,precip_mm,temp_c,forest_pct,local_specialist,collecting_continuity,access,access_reason,research_effort,research_effort_v39
+BRA,Brazil,1022,962,Tropical,Continental,24.0,8358140,1778,25.5,58.2,2,2,2,,4,4
+VEN,Venezuela,383,367,Tropical,Continental,63.4,882050,1964,25.8,53.4,2,2,1,security,4,4
+IDN,Indonesia,330,300,Tropical,LandBridge,96.7,1892555,2771,25.9,51.1,0,2,0,legal,2,3
+USA,USA,303,256,Temperate,Continental,107.3,9147420,744,9.5,33.8,2,2,2,,4,4
+MEX,Mexico,281,246,Medit/DryCont,Continental,173.2,1943950,763,21.4,34.1,2,2,2,,4,4
+AUS,Australia,246,244,Medit/DryCont,Continental,14.3,7692020,484,22.1,17.4,2,2,2,,4,4
+IND,India,236,192,Tropical,Continental,101.3,2973190,1110,24.9,24.5,0,1,0,legal,1,2
+NZL,New Zealand,229,228,Temperate,Oceanic,203.8,263310,1592,10.5,39.1,2,2,2,,4,4
+COL,Colombia,219,195,Tropical,Continental,88.5,1109500,2561,25.1,53.6,1,2,1,bureaucracy,3,3
+ZAF,South Africa,205,194,Medit/DryCont,Continental,176.1,1213090,463,18.2,18.9,1,2,2,,3,4
+MYS,Malaysia,204,166,Tropical,Continental,100.9,328550,2993,26.4,57.5,0,1,1,bureaucracy,1,3
+PER,Peru,203,177,Tropical,Continental,134.7,1280000,1606,19.6,52.5,0,2,1,bureaucracy,2,3
+ECU,Ecuador,183,158,Tropical,Continental,127.8,248360,2126,21.5,49.6,0,2,2,,2,3
+MMR,Myanmar,177,147,Tropical,Continental,198.8,652670,2055,23.9,41.5,0,1,0,conflict,1,2
+ITA,Italy,147,46,Temperate,Continental,245.8,295720,814,13.3,31.9,1,2,2,,3,5
+COD,"Congo, the Democratic Republic of the",146,111,Tropical,Continental,44.3,2267050,1500,24.3,61.4,0,1,1,conflict,1,2
+NPL,Nepal,131,111,Temperate,Continental,504.3,143350,1264,14.1,43.7,0,2,2,,2,4
+CRI,Costa Rica,126,104,Tropical,Continental,211.2,51060,2963,24.8,58.6,0,1,2,,1,3
+ESP,Spain,126,64,Temperate,Continental,168.9,499697,623,14.0,38.3,2,2,2,,4,5
+PHL,Philippines,123,122,Tropical,Oceanic,202.8,298170,2619,26.3,24.9,0,1,0,legal,1,3
+CHL,Chile,120,104,Temperate,Continental,248.1,742832,930,9.4,24.4,1,2,2,,3,3
+CHN,China,115,92,Temperate,Continental,187.8,9388210,610,7.6,24.1,2,2,2,,4,4
+FRA,France,115,18,Temperate,Continental,109.8,538950,841,11.7,32.5,2,2,2,,4,5
+JPN,Japan,107,84,Temperate,LandBridge,213.2,364569,1643,11.8,68.3,2,2,2,,4,4
+TUR,Turkey,106,41,Temperate,Continental,262.0,769630,604,11.7,29.6,2,2,2,,4,3
+THA,Thailand,104,89,Tropical,Continental,105.1,510890,1599,26.9,38.5,0,1,1,bureaucracy,1,3
+ARG,Argentina,100,49,Temperate,Continental,77.5,2736690,616,15.2,17.0,2,2,2,,4,4
+TZA,"Tanzania, United Republic of",98,67,Tropical,Continental,67.7,885800,959,22.9,49.0,0,1,2,,1,2
+RUS,Russian Federation,93,29,Cold,Continental,94.0,16376870,475,-3.8,50.8,1,2,2,,3,4
+HRV,Croatia,85,18,Temperate,Continental,126.7,55960,1108,11.9,34.8,0,2,2,,2,5
+PNG,Papua New Guinea,74,64,Tropical,LandBridge,158.9,452860,3077,24.7,75.1,0,0,1,bureaucracy,0,2
+GRC,Greece,74,30,Temperate,Continental,310.3,128900,679,14.3,36.9,0,2,2,,2,4
+CUB,Cuba,71,70,Tropical,Oceanic,52.8,103800,1374,25.7,34.9,0,1,1,bureaucracy,1,3
+PAN,Panama,70,56,Tropical,Continental,154.0,74180,2437,25.6,62.2,0,1,2,,1,3
+SVN,Slovenia,68,3,Temperate,Continental,249.6,20134,1426,9.8,61.8,2,2,2,,4,5
+AUT,Austria,66,3,Temperate,Continental,351.3,82520,1131,7.5,47.3,2,2,2,,4,5
+MDG,Madagascar,66,65,Tropical,Oceanic,116.9,581800,1469,22.6,17.1,0,1,1,bureaucracy,1,3
+BIH,Bosnia and Herzegovina,64,8,Temperate,Continental,231.1,51200,1115,10.3,42.2,0,2,2,,2,4
+MNE,Montenegro,60,11,Temperate,Continental,300.0,13450,1316,9.9,61.5,0,2,2,,2,4
+GEO,Georgia,59,19,Temperate,Continental,365.9,69490,1082,9.1,44.6,2,2,2,,4,3
+GTM,Guatemala,58,32,Tropical,Continental,180.7,107160,2166,23.6,33.0,0,1,2,,1,3
+BGR,Bulgaria,58,10,Temperate,Continental,147.9,108560,662,11.4,36.5,2,2,2,,4,4
+CMR,Cameroon,55,34,Tropical,Continental,51.5,472710,1625,24.8,40.5,0,1,2,,1,2
+DEU,Germany,54,0,Temperate,Continental,59.7,349430,729,9.6,32.9,2,2,2,,4,5
+CHE,Switzerland,53,1,Temperate,Continental,476.1,39510,1236,6.5,32.1,1,2,2,,3,5
+ROU,Romania,48,9,Temperate,Continental,126.7,230080,650,10.2,30.2,1,2,2,,3,4
+BOL,"Bolivia, Plurinational State of",48,43,Tropical,Continental,85.3,1083300,1109,20.8,50.2,0,0,1,bureaucracy,0,2
+SRB,Serbia,47,7,Temperate,Continental,167.3,84090,759,11.4,39.7,2,2,2,,4,5
+UKR,Ukraine,42,6,Medit/DryCont,Continental,41.6,579400,555,9.3,17.4,0,1,0,conflict,1,4
+CIV,Côte d'Ivoire,41,16,Tropical,Continental,22.4,318000,1300,26.8,11.9,0,1,2,,1,2
+SUR,Suriname,41,26,Tropical,Continental,30.7,160508,2277,26.6,94.1,0,0,2,,0,3
+AZE,Azerbaijan,39,11,Medit/DryCont,Continental,167.2,82650,490,13.0,14.7,2,2,2,,4,4
+CZE,Czechia,38,0,Temperate,Continental,88.4,77167,673,8.6,38.5,2,2,2,,4,5
+POL,Poland,38,0,Temperate,Continental,29.7,306270,606,8.8,31.0,2,2,2,,4,5
+CAN,Canada,37,1,Cold,Continental,77.5,8788700,549,-4.1,41.1,1,2,2,,3,4
+HUN,Hungary,36,0,Temperate,Continental,34.6,91260,619,11.5,22.9,1,2,2,,3,5
+GUY,Guyana,36,29,Tropical,Continental,27.3,211140,2419,26.1,93.4,0,0,2,,0,3
+SVK,Slovakia,36,0,Temperate,Continental,156.0,48080,767,9.0,40.4,1,2,2,,3,5
+TWN,Taiwan,35,29,Tropical,LandBridge,349.0,36197,2123,20.2,60.7,1,1,2,,2,3
+VNM,Vietnam,35,31,Tropical,Continental,205.4,313429,1774,24.8,47.2,0,0,2,,0,2
+NLD,Netherlands,35,0,Temperate,Continental,3.7,33670,802,10.5,11.0,2,2,2,,4,5
+ALB,Albania,35,1,Temperate,Continental,342.7,27400,1134,12.5,34.3,0,1,2,,1,3
+PRT,Portugal,34,10,Temperate,Continental,130.4,91606,861,15.9,36.7,0,2,2,,2,4
+BEL,Belgium,33,0,Temperate,Continental,38.8,30494,896,10.7,22.1,2,2,2,,4,5
+MKD,North Macedonia,33,10,Temperate,Continental,266.5,25220,668,10.8,40.7,0,1,2,,1,3
+GBR,United Kingdom,32,0,Temperate,LandBridge,56.8,241930,1185,9.3,13.5,2,2,2,,4,5
+GNQ,Equatorial Guinea,31,21,Tropical,Continental,55.9,28050,2471,24.7,85.8,0,0,2,,0,2
+NCL,New Caledonia,30,28,Tropical,Oceanic,158.6,18280,1574,22.7,48.8,0,1,2,,1,3
+LUX,Luxembourg,30,0,Temperate,Continental,88.1,2574,938,10.0,34.5,1,2,2,,3,5
+IRN,Iran,30,9,Medit/DryCont,Continental,244.5,1622500,219,18.4,6.6,0,1,1,bureaucracy,1,3
+DNK,Denmark,29,0,Temperate,Continental,18.9,40000,725,8.9,16.1,2,2,2,,4,5
+ETH,Ethiopia,29,27,Medit/DryCont,Continental,157.0,1128499,850,23.4,23.7,0,1,1,,1,2
+KEN,Kenya,28,12,Medit/DryCont,Continental,66.9,580876,729,25.0,6.9,0,1,2,,1,2
+BLZ,Belize,28,16,Tropical,Continental,60.7,22810,2070,25.7,57.7,0,1,2,,1,3
+DZA,Algeria,27,5,Medit/DryCont,Continental,51.0,2381740,84,23.6,0.7,0,0,1,,0,3
+SGP,Singapore,27,17,Tropical,LandBridge,1.6,718,2486,27.8,20.5,0,1,2,,1,5
+LKA,Sri Lanka,26,22,Tropical,LandBridge,65.0,61860,1741,27.2,34.3,0,0,0,legal,0,2
+TTO,Trinidad and Tobago,25,19,Tropical,Oceanic,60.3,5130,1987,26.8,44.1,0,0,2,,0,3
+NOR,Norway,23,0,Cold,Continental,240.9,364270,1123,2.2,39.8,1,2,2,,3,5
+MAR,Morocco,23,4,Medit/DryCont,Continental,241.3,446300,312,18.1,12.8,0,1,2,,1,3
+PRY,Paraguay,23,4,Tropical,Continental,24.5,396012,1169,23.9,36.0,0,1,2,,1,2
+URY,Uruguay,22,5,Temperate,Continental,43.5,175020,1288,18.0,11.8,1,1,2,,2,3
+SWE,Sweden,22,0,Cold,Continental,71.5,407270,653,3.2,68.6,0,2,2,,2,5
+UGA,Uganda,22,6,Tropical,Continental,91.3,200520,1286,23.2,11.8,0,1,2,,1,2
+IRL,Ireland,21,0,Temperate,LandBridge,51.3,68890,1209,9.8,12.1,1,2,2,,3,5
+RWA,Rwanda,20,6,Tropical,Continental,330.9,24670,1182,19.2,25.7,0,1,1,bureaucracy,1,2
+KOS,Kosovo,20,1,Temperate,Continental,240.0,10887,713,11.1,42.0,0,0,2,,0,3
+KAZ,Kazakhstan,20,7,Medit/DryCont,Continental,37.2,2699700,256,7.1,1.3,0,1,2,,1,2
+AGO,Angola,20,18,Tropical,Continental,85.8,1246700,1039,21.7,50.7,0,0,1,,0,2
+SYC,Seychelles,19,18,Tropical,Oceanic,488.5,460,1654,27.1,57.7,0,0,0,legal,0,3
+MOZ,Mozambique,19,13,Tropical,Continental,61.2,786380,970,24.4,41.0,0,0,2,,0,2
+SLV,El Salvador,19,12,Tropical,Continental,175.0,20720,1696,25.2,33.1,0,0,2,,0,2
+BLR,Belarus,18,0,Temperate,Continental,16.4,202983,641,7.5,44.2,0,0,1,legal (uncertain),0,4
+LVA,Latvia,17,0,Temperate,Continental,15.4,62230,679,6.9,55.7,0,0,2,,0,4
+GHA,Ghana,17,7,Tropical,Continental,22.8,227533,1210,27.7,31.0,0,0,2,uncertain,0,2
+FIN,Finland,17,0,Cold,Continental,32.8,303960,598,2.5,74.2,1,2,2,,3,5
+TUN,Tunisia,16,0,Medit/DryCont,Continental,72.6,155360,277,20.5,4.4,0,1,1,,1,3
+GUF,French Guiana,15,7,Tropical,Continental,20.5,83534,2623,26.3,96.4,0,0,2,,0,3
+KGZ,Kyrgyzstan,15,8,Cold,Continental,428.7,191800,485,2.7,6.5,0,1,2,,1,2
+ISR,Israel,14,4,Medit/DryCont,Continental,170.5,21640,265,20.0,6.9,0,0,1,conflict,0,3
+HTI,Haiti,14,11,Tropical,Oceanic,236.2,27560,1499,24.9,13.5,0,0,0,conflict; infrastructure,0,2
+GIN,Guinea,14,1,Tropical,Continental,74.0,245720,1789,25.9,19.8,0,0,2,,0,2
+HND,Honduras,14,13,Tropical,Continental,215.0,111890,1844,24.7,52.4,0,0,2,,0,2
+TJK,Tajikistan,13,5,Cold,Continental,530.1,138790,694,4.1,3.1,0,1,2,,1,2
+PRI,Puerto Rico,13,10,Tropical,Oceanic,144.7,8870,2007,25.1,56.7,0,0,2,,0,3
+EST,Estonia,12,0,Temperate,Continental,12.3,42730,664,6.3,57.7,0,2,2,,2,5
+TGO,Togo,12,3,Tropical,Continental,28.0,54390,1219,27.4,22.5,0,0,1,infrastructure,0,2
+BRN,Brunei Darussalam,11,6,Tropical,LandBridge,52.0,5270,3245,26.9,72.1,0,0,0,legal (uncertain),0,3
+JAM,Jamaica,11,8,Tropical,Oceanic,178.8,10830,1990,25.9,63.4,0,0,2,,0,3
+STP,Sao Tome and Principe,11,8,Tropical,Oceanic,234.7,960,2198,24.5,57.6,0,0,2,,0,2
+DOM,Dominican Republic,11,9,Tropical,Oceanic,164.1,48198,1507,24.6,46.7,0,0,2,,0,2
+NAM,Namibia,11,7,Medit/DryCont,Continental,91.3,823290,281,20.4,9.8,0,0,1,infrastructure,0,2
+KOR,"Korea, Republic of",11,6,Temperate,Continental,196.0,97600,1368,12.2,64.3,0,1,2,,1,3
+MNG,Mongolia,11,2,Cold,Continental,105.7,1558500,227,1.1,9.1,0,1,1,remoteness; infrastructure,1,2
+COG,Congo,10,4,Tropical,Continental,15.2,341500,1630,24.7,64.0,0,0,1,infrastructure,0,2
+LTU,Lithuania,10,0,Temperate,Continental,17.5,62600,678,7.4,35.4,0,1,2,,1,4
+PAK,Pakistan,9,5,Medit/DryCont,Continental,194.9,770880,290,21.4,4.1,0,0,1,security,0,1
+GAB,Gabon,9,3,Tropical,Continental,21.8,257670,1873,25.2,91.4,0,0,1,,0,2
+SLB,Solomon Islands,9,8,Tropical,Oceanic,154.0,27990,3179,25.9,89.8,0,0,1,bureaucracy,0,2
+BDI,Burundi,8,0,Tropical,Continental,178.0,25680,1219,20.5,10.9,0,1,1,bureaucracy,1,2
+LBN,Lebanon,8,2,Temperate,Continental,419.7,10230,661,15.3,13.8,0,0,0,conflict,0,3
+TKM,Turkmenistan,8,2,Medit/DryCont,Continental,28.4,469930,152,16.6,5.0,0,1,2,,1,2
+UZB,Uzbekistan,8,2,Medit/DryCont,Continental,52.6,440650,218,13.7,8.8,0,1,2,,1,2
+BTN,Bhutan,8,2,Temperate,Continental,674.0,38140,1899,10.2,70.1,0,0,0,legal,0,1
+EGY,Egypt,7,2,Medit/DryCont,Continental,72.3,995450,20,23.1,0.0,0,0,1,bureaucracy,0,2
+CYP,Cyprus,7,2,Medit/DryCont,Oceanic,271.8,9240,470,18.8,18.6,0,1,2,,1,3
+LBY,Libya,7,2,Medit/DryCont,Continental,40.3,1759540,38,22.8,0.1,0,1,1,,1,2
+PRK,"Korea, Democratic People's Republic of",7,1,Temperate,Continental,252.1,120410,1006,7.0,64.2,0,0,0,legal,0,1
+FJI,Fiji,7,5,Tropical,Oceanic,139.6,18270,2484,24.7,62.2,0,0,2,,0,2
+FSM,"Micronesia, Federated States of",7,6,Tropical,Oceanic,135.3,700,3917,27.3,92.2,0,0,2,,0,2
+FRO,Faroe Islands,7,0,Temperate,Oceanic,225.3,1370,1640,6.6,0.1,0,2,2,,2,4
+GNB,Guinea-Bissau,7,3,Tropical,Continental,49.1,28120,1648,27.9,74.7,0,0,2,,0,2
+ARM,Armenia,7,0,Medit/DryCont,Continental,268.8,28199,554,7.9,11.7,0,0,0,legal; conflict,0,2
+SYR,Syrian Arab Republic,7,2,Medit/DryCont,Continental,75.6,183630,295,18.8,2.9,0,0,0,conflict,0,2
+AFG,Afghanistan,7,1,Medit/DryCont,Continental,251.8,652230,338,13.4,1.9,0,0,0,conflict; infrastructure,0,1
+IRQ,Iraq,6,1,Medit/DryCont,Continental,67.0,434130,194,23.0,1.6,0,0,1,bureaucracy,0,2
+MTQ,Martinique,6,6,Tropical,Oceanic,120.6,1128,2359,26.4,49.7,0,0,2,,0,3
+MUS,Mauritius,6,5,Tropical,Oceanic,94.9,1997,2016,23.3,18.9,0,0,1,bureaucracy,0,3
+BGD,Bangladesh,6,2,Tropical,Continental,18.6,129980,2176,25.7,14.4,0,0,0,infrastructure,0,1
+ZWE,Zimbabwe,6,0,Medit/DryCont,Continental,119.4,386850,671,21.9,35.6,0,0,1,uncertain,0,1
+REU,Réunion,5,4,Tropical,Oceanic,387.3,2512,1422,19.8,30.7,0,0,0,legal,0,3
+LAO,Lao People's Democratic Republic,5,3,Tropical,Continental,255.3,230800,1831,24.2,56.5,0,0,2,,0,1`;
+
+const PALETTE=['#2B7BBA','#E8862A','#3FA34D','#C0392B','#8E44AD','#16A085','#D4A017','#7F5539','#E15FA0','#566573'];
+// stable colour map for the 9 Climate × Insularity groups (palette C3: hue=climate, oceanic=lighter)
+const CLIMINS_ORDER=['Cold · Continental','Medit/DryCont · Continental','Medit/DryCont · Oceanic','Temperate · Continental','Temperate · LandBridge','Temperate · Oceanic','Tropical · Continental','Tropical · LandBridge','Tropical · Oceanic'];
+const CLIMINS_HEX=['#2C82C9','#149179','#7FE0C8','#7DA60D','#B5D44A','#F0C419','#D45A12','#C0392B','#D77FB3'];
+const CLIMINS_COLOR={};CLIMINS_ORDER.forEach((g,i)=>CLIMINS_COLOR[g]=CLIMINS_HEX[i]);
+function climInsColor(g){return CLIMINS_COLOR[g]||'#888';}
+const XCONF={
+  area:{key:'area',label:'Country area (km²)',dom:[300,2e7],ticks:[1000,10000,100000,1000000,10000000],fmt:d=>d>=1e6?(d/1e6)+'M':d>=1e3?(d/1e3)+'k':d},
+  precip:{key:'precip',label:'Mean annual precipitation (mm)',dom:[200,3500],ticks:[250,500,1000,2000,3000],fmt:d=>d},
+  rugged:{key:'rugged',label:'Terrain ruggedness (m)',dom:[1,800],ticks:[2,5,20,100,400],fmt:d=>d},
+  temp:{key:'temp',label:'Mean annual temperature (°C)',dom:[-8,30],ticks:[-5,0,10,20,30],fmt:d=>d,linear:true},
+  effort:{key:'effort',label:'Research-effort index (local specialist + collecting continuity, 0–4)',dom:[-0.4,4.4],ticks:[0,1,2,3,4],fmt:d=>d,linear:true},
+  contin:{key:'contin',label:'Collecting continuity (0–2)',dom:[-0.3,2.3],ticks:[0,1,2],fmt:d=>d,linear:true},
+  local:{key:'local',label:'Local specialist (0–2)',dom:[-0.3,2.3],ticks:[0,1,2],fmt:d=>d,linear:true},
+  predicted:{key:'predicted',label:'Predicted richness, exploratory linear model (environment, or + effort if toggled)',dom:[3,1300],ticks:[5,10,30,100,300,1000],fmt:d=>d}
+};
+let data=[],groupKey='climate',model='arrhenius',xaxis='area',showResid=false,showEndem=false,outOnly=false;
+let predWithEffort=false; // whether full-model prediction includes research effort
+let hiddenGroups=new Set();
+let fullModelPred={}; // iso -> predicted richness from full model (area+ruggedness+precip+temp+insularity)
+
+// central registry of analysable variables (for free-axis, model selector, correlation matrix)
+const VARLIST=[
+  {key:'sp',      label:'Species richness', log:true},
+  {key:'area',    label:'Area (km²)',       log:true},
+  {key:'rugged',  label:'Ruggedness (m)',   log:true},
+  {key:'precip',  label:'Precipitation (mm)',log:true},
+  {key:'temp',    label:'Temperature (°C)', log:false},
+  {key:'forest',  label:'Forest (%)',       log:false},
+  {key:'effort',  label:'Effort index (0–4)', log:false},
+  {key:'local',   label:'Local specialist (0–2)', log:false},
+  {key:'contin',  label:'Collecting continuity (0–2)', log:false},
+  {key:'access',  label:'Access (0–2)', log:false},
+  {key:'effort_v39',label:'Effort v3.9 (1–5)', log:false},
+  {key:'endem_pct',label:'Endemism (%)',    log:false}
+];
+function vval(d,key){ // raw value, guarding log vars
+  let v=d[key];
+  const meta=VARLIST.find(x=>x.key===key);
+  if(v==null||isNaN(v)) return null;
+  if(meta&&meta.log){ if(v<=0) v=key==='rugged'?0.5:null; }
+  return v;
+}
+function vtrans(v,key){const meta=VARLIST.find(x=>x.key===key);return (meta&&meta.log)?Math.log10(v):v;}
+// model predictor set (toggleable). insularity handled as a pair of dummies.
+let modelPreds={area:true,rugged:true,precip:true,temp:true,forest:false,insul:true,local:false,contin:false,access:false,effort_v39:false};
+
+function num(x){if(x==null)return null;x=(''+x).replace('*','').replace('^','').trim();return x===''?null:+x;}
+function toObj(r){return {iso:r.iso,country:r.country,sp:+r.species,endem:+r.endemic,endem_pct:Math.round(1000*r.endemic/r.species)/10,climate:r.climate,insularity:r.insularity,rugged:num(r.ruggedness_m),area:num(r.area_km2),precip:num(r.precip_mm),temp:num(r.temp_c),forest:num(r.forest_pct),local:num(r.local_specialist),contin:num(r.collecting_continuity),access:num(r.access),access_reason:r.access_reason||'',effort:num(r.research_effort),effort_v39:num(r.research_effort_v39)};}
+function load(){
+  d3.csv('SARDAUKAR_data.csv').then(rows=>{
+    if(!rows||!rows.length)throw new Error('empty');
+    if(!('collecting_continuity' in rows[0]))throw new Error('old CSV');
+    data=rows.filter(r=>r.area_km2&&r.species).map(toObj);
+    init();
+  }).catch(()=>{data=d3.csvParse(EMBEDDED_CSV).filter(r=>r.area_km2&&r.species).map(toObj);init();});
+}
+
+const W=900,H=520,m={t:18,r:26,b:64,l:64};
+const iw=W-m.l-m.r,ih=H-m.t-m.b;
+let svg,g,x,y,curveLayer,residLayer,dotLayer,labelLayer;
+
+function init(){
+  computeRegression();
+  buildAxes();
+  render();
+  computePCA();
+  initFreeScatter();
+  initModelBuilder();
+  drawCorrMatrix();
+  initPaperModel();
+  const eb=document.getElementById('export-table');
+  if(eb) eb.addEventListener('click',exportResidualTable);
+}
+function exportResidualTable(){
+  // Builds the residual table (Table 1) from the model currently selected (environmental, or + effort).
+  const header=['country','ISO','observed','predicted','obs_pred_ratio','log_residual','endemic','pct_endemic','insularity','climate','local_specialist','collecting_continuity','access','model'];
+  const rows=[header.join(',')];
+  const recs=data.filter(d=>d.sp>0 && fullModelPred[d.iso]).map(d=>{
+    const pred=fullModelPred[d.iso]; return {d,pred,ratio:d.sp/pred};
+  }).sort((A,B)=>B.ratio-A.ratio);
+  recs.forEach(({d,pred,ratio})=>{
+    rows.push([
+      '"'+String(d.country).replace(/"/g,'""')+'"', d.iso, d.sp,
+      Math.round(pred*10)/10, Math.round(ratio*100)/100, Math.round(Math.log10(ratio)*1000)/1000,
+      d.endem, d.endem_pct, d.insularity, d.climate, d.local, d.contin, d.access,
+      predWithEffort?'environment+effort':'environment'
+    ].join(','));
+  });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='SARDAUKAR_residual_table.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function buildAxes(){
+  d3.select('#chart').selectAll('*').remove();
+  const xc=XCONF[xaxis];
+  x=xc.linear?d3.scaleLinear().domain(xc.dom).range([0,iw]):d3.scaleLog().domain(xc.dom).range([0,iw]);
+  y=d3.scaleLog().domain([3,1300]).range([ih,0]);
+  svg=d3.select('#chart').append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%')
+    .attr('role','img').attr('aria-label','Opiliones richness against '+xc.label+', log-log scale');
+  g=svg.append('g').attr('transform',`translate(${m.l},${m.t})`);
+  g.selectAll('.gx').data(xc.ticks).join('line').attr('x1',d=>x(d)).attr('x2',d=>x(d)).attr('y1',0).attr('y2',ih).attr('stroke','#D9CEBC');
+  g.selectAll('.tx').data(xc.ticks).join('text').attr('class','tick-label').attr('x',d=>x(d)).attr('y',ih+18).attr('text-anchor','middle').text(d=>xc.fmt(d));
+  const ytk=[5,10,30,100,300,1000];
+  g.selectAll('.gy').data(ytk).join('line').attr('y1',d=>y(d)).attr('y2',d=>y(d)).attr('x1',0).attr('x2',iw).attr('stroke','#D9CEBC');
+  g.selectAll('.ty').data(ytk).join('text').attr('class','tick-label').attr('x',-10).attr('y',d=>y(d)+4).attr('text-anchor','end').text(d=>d);
+  g.append('text').attr('class','axis-label').attr('x',iw/2).attr('y',ih+46).attr('text-anchor','middle').text(xc.label);
+  g.append('text').attr('class','axis-label').attr('transform','rotate(-90)').attr('x',-ih/2).attr('y',-46).attr('text-anchor','middle').text('Number of species');
+  curveLayer=g.append('g');residLayer=g.append('g').attr('opacity',showResid?1:0);dotLayer=g.append('g');labelLayer=g.append('g');
+  if(isPredicted()){
+    // 45-degree reference line: observed == predicted
+    const lo=3,hi=1300;
+    g.append('line').attr('x1',x(lo)).attr('y1',y(lo)).attr('x2',x(hi)).attr('y2',y(hi))
+      .attr('stroke','#5C6B3C').attr('stroke-width',1.5).attr('stroke-dasharray','5,4').attr('opacity',0.7);
+    g.append('text').attr('class','tick-label').attr('x',x(hi)-4).attr('y',y(hi)-6).attr('text-anchor','end')
+      .attr('fill','#5C6B3C').text('perfect prediction (45°)');
+  }
+}
+
+function groupOf(d){
+  if(groupKey==='none')return 'All countries';
+  if(groupKey==='climate_insularity')return d.climate+' · '+d.insularity;
+  return d[groupKey];
+}
+function xval(d){if(xaxis==='predicted')return fullModelPred[d.iso]||null;return d[XCONF[xaxis].key];}
+const isPredicted=()=>xaxis==='predicted';
+function xTransform(xv){return XCONF[xaxis].linear?xv:Math.log10(xv);}
+function xvalid(d){const v=xval(d);return XCONF[xaxis].linear?(v!=null&&!isNaN(v)):(v>0);}
+function fit(sub){
+  const arr=model==='arrhenius';
+  const pts=sub.filter(d=>xvalid(d)&&d.sp>0).map(d=>[xTransform(xval(d)), arr?Math.log10(d.sp):d.sp]);
+  const n=pts.length; if(n<2)return null;
+  const sx=d3.sum(pts,p=>p[0]),sy=d3.sum(pts,p=>p[1]);
+  const sxx=d3.sum(pts,p=>p[0]*p[0]),sxy=d3.sum(pts,p=>p[0]*p[1]);
+  const den=n*sxx-sx*sx; if(den===0)return null;
+  const b=(n*sxy-sx*sy)/den,a=(sy-b*sx)/n;
+  const mY=sy/n,sst=d3.sum(pts,p=>(p[1]-mY)**2),ssr=d3.sum(pts,p=>(p[1]-(a+b*p[0]))**2);
+  return {a,b,r2:sst>0?1-ssr/sst:1,n};
+}
+function predict(f,xv){const lx=xTransform(xv);return model==='arrhenius'?Math.pow(10,f.a+f.b*lx):(f.a+f.b*lx);}
+const rScale=d3.scaleSqrt().domain([0,100]).range([3.5,13]);
+
+function render(){
+  const xc=XCONF[xaxis];
+  const groups=[...new Set(data.map(groupOf))].sort();
+  const colorOf={};
+  if(groupKey==='climate'){
+    // semantic climate palette, consistent with free-scatter and PCA
+    groups.forEach(gp=>colorOf[gp]=climColor(gp));
+  } else if(groupKey==='climate_insularity'){
+    groups.forEach(gp=>colorOf[gp]=climInsColor(gp));
+  } else {
+    groups.forEach((gp,i)=>colorOf[gp]=PALETTE[i%PALETTE.length]);
+  }
+  const visible=d=>!hiddenGroups.has(groupOf(d));
+  const vdata=data.filter(visible);
+  const fits={};groups.forEach(gp=>fits[gp]=hiddenGroups.has(gp)?null:fit(data.filter(d=>groupOf(d)===gp)));
+  data.forEach(d=>{const f=fits[groupOf(d)];
+    if(!f||!xvalid(d)){d.predRaw=null;d.resid=0;return;}
+    const pv=predict(f,xval(d));d.predRaw=pv;
+    d.resid=model==='arrhenius'?(Math.log10(d.sp)-Math.log10(pv)):(d.sp-pv);
+  });
+
+  curveLayer.selectAll('*').remove();
+  const lineGen=d3.line().x(d=>x(d[0])).y(d=>y(d[1]));
+  if(!isPredicted()){  // no group-curves in observed-vs-predicted mode
+    groups.forEach(gp=>{const f=fits[gp];if(!f)return;
+      let pts;
+      if(xc.linear){
+        const step=(xc.dom[1]-xc.dom[0])/120;
+        pts=d3.range(xc.dom[0],xc.dom[1]+step,step).map(xv=>[xv,predict(f,xv)]).filter(p=>p[1]>=3&&p[1]<=1300);
+      }else{
+        const xs=d3.range(Math.log10(xc.dom[0]),Math.log10(xc.dom[1])+0.01,0.03);
+        pts=xs.map(lx=>{const xv=Math.pow(10,lx);return [xv,predict(f,xv)];}).filter(p=>p[1]>=3&&p[1]<=1300);
+      }
+      curveLayer.append('path').attr('d',lineGen(pts)).attr('fill','none')
+        .attr('stroke',colorOf[gp]).attr('stroke-width',2.2).attr('opacity',f.n<4?0.4:0.9)
+        .attr('stroke-dasharray',f.n<4?'6,5':null).attr('stroke-linecap','round');
+    });
+  }
+
+  residLayer.selectAll('*').remove();
+  if(!isPredicted()) vdata.forEach(d=>{if(d.predRaw==null)return;
+    residLayer.append('line').attr('x1',x(xval(d))).attr('x2',x(xval(d)))
+      .attr('y1',y(d.sp)).attr('y2',y(Math.max(3,Math.min(1300,d.predRaw))))
+      .attr('stroke',colorOf[groupOf(d)]).attr('stroke-width',1.2).attr('stroke-dasharray','2,3').attr('opacity',0.6);
+  });
+
+  dotLayer.selectAll('circle').data(vdata.filter(d=>xvalid(d)),d=>d.iso).join('circle')
+    .attr('cx',d=>x(xval(d))).attr('cy',d=>y(d.sp))
+    .attr('r',d=>showEndem?rScale(d.endem_pct):5.5)
+    .attr('fill',d=>colorOf[groupOf(d)]).attr('fill-opacity',showEndem?0.6:0.95)
+    .attr('stroke','#FCFAF5').attr('stroke-width',1.3)
+    .each(function(d){let t=d3.select(this).select('title');if(t.empty())t=d3.select(this).append('title');
+      // Two distinct predictions, deliberately separated:
+      //  (1) curve prediction = the single-variable curve currently drawn (this axis, this group).
+      //      This is what the dot's vertical distance to the line represents (the residual).
+      //  (2) full-model prediction = multivariate model (area+ruggedness+precip+temp+insularity), used in Table 1.
+      const axisLabel=XCONF[xaxis].label.replace(/\s*\(.*?\)\s*/,'').trim();
+      const curveTxt=(!isPredicted()&&d.predRaw!=null)
+        ?`\nPredicted (${axisLabel}, ${groupOf(d)} curve): ${Math.round(d.predRaw)} spp`:'';
+      const fullTxt=fullModelPred[d.iso]
+        ?`\nPredicted (${predWithEffort?'environment + effort':'environmental'} model): ${Math.round(fullModelPred[d.iso])} spp`:'';
+      // residual vs full model: observed/predicted ratio and log residual
+      let residTxt='';
+      if(fullModelPred[d.iso]&&d.sp>0){
+        const ratio=d.sp/fullModelPred[d.iso];
+        const rlog=Math.log10(ratio);
+        const arrow=rlog>0.15?'▲ over':(rlog<-0.15?'▼ under':'≈ on');
+        residTxt=`\nResidual: ${rlog>=0?'+':''}${rlog.toFixed(2)} log  (${ratio.toFixed(2)}× predicted)  ${arrow}`;
+      }
+      const effTxt=d.effort!=null?`\nEffort: local specialist ${d.local} · continuity ${d.contin} · access ${d.access}${d.access_reason?' ('+d.access_reason+')':''}`:'';
+      t.text(`${d.country} (${d.iso})\n${groupOf(d)}\nArea ${d.area.toLocaleString('en-US')} km² · ${d.sp} spp${effTxt}\nEndemic ${d.endem} (${d.endem_pct}%)\nPrecip ${d.precip||'?'} mm · Rugg ${d.rugged!=null?d.rugged:'?'} m · Temp ${d.temp!=null?d.temp+'°C':'?'}${curveTxt}${fullTxt}${residTxt}`);
+    });
+
+  drawLabels(colorOf);
+
+  const leg=d3.select('#legend');leg.html('');
+  groups.forEach(gp=>{const f=hiddenGroups.has(gp)?fit(data.filter(d=>groupOf(d)===gp)):fits[gp];
+    const off=hiddenGroups.has(gp);
+    const realN=data.filter(d=>groupOf(d)===gp).length; // true country count, independent of curve fit
+    const item=leg.append('span').style('cursor','pointer').style('opacity',off?0.35:1)
+      .attr('title','Clique para mostrar/ocultar este grupo')
+      .html(`<span class="dot" style="background:${colorOf[gp]}"></span><span style="${off?'text-decoration:line-through':''}">${gp}</span> <span style="opacity:.6">(n=${realN})</span>`);
+    item.on('click',()=>{if(hiddenGroups.has(gp))hiddenGroups.delete(gp);else hiddenGroups.add(gp);buildAxes();render();});
+  });
+
+  const pc=d3.select('#params');pc.html('');
+  if(isPredicted()){
+    pc.append('div').attr('class','pcard').style('border-left-color','#5C6B3C')
+      .html('<div class="gname" style="color:#5C6B3C">Observed vs. predicted</div><div class="pstats">Each point is a country: x-axis = richness predicted by the '+(predWithEffort?'environment + effort model (area, ruggedness, precipitation, temperature, insularity, local specialist, collecting continuity)':'environmental model (area, ruggedness, precipitation, temperature, insularity)')+', y-axis = actual richness. The closer to the diagonal, the better the prediction. The scatter around it is what remains (≈ 1−R²).</div>');
+  } else {
+    groups.forEach(gp=>{if(hiddenGroups.has(gp))return;const f=fits[gp];
+      const card=pc.append('div').attr('class','pcard').style('border-left-color',colorOf[gp]);
+      card.append('div').attr('class','gname').style('color',colorOf[gp]).text(gp);
+      if(!f){card.append('div').attr('class','pstats').html('n&lt;2 — no fit');return;}
+      const param=model==='arrhenius'?`z = ${f.b.toFixed(2)}`:`incl. = ${f.b.toFixed(1)}`;
+      const w=f.n<4?' <span class="warn">⚠ small n</span>':'';
+      card.append('div').attr('class','pstats').html(`${param} · R² = ${f.r2.toFixed(2)} · n = ${f.n}${w}`);
+    });
+  }
+
+  d3.select('#eqn').html(isPredicted()?'observed vs. predicted':(model==='arrhenius'?'S = c · X&#x1D22;':'S = c + z · log X'));
+  const hints={
+    insularity:'Insularity by the shelf criterion (connection at the Last Glacial Maximum). Compare z(Oceanic) with z(Continental).',
+    climate_insularity:'Crossing attributes fragments the sample — several groups with n<4 (dashed), z unreliable.',
+    climate:'Switch the X axis to precipitation: for Opiliones (moisture-loving animals), rainfall usually aligns the points better than area.',
+    none:'A single curve ignores the structure. See the multiple-regression panel below for the combined effect.'
+  };
+  d3.select('#hint').html(isPredicted()?('This is the model seen on a plane: the x-position of each country is its richness predicted from '+(predWithEffort?'environment plus research effort':'environment alone')+'. Toggle “Effort in prediction” to compare. Click the legend to isolate groups.'):(hints[groupKey]||''));
+}
+
+function drawLabels(colorOf){
+  labelLayer.selectAll('*').remove();
+  const thr=model==='arrhenius'?0.25:30;
+  const vis=d=>!hiddenGroups.has(groupOf(d))&&xvalid(d);
+  const show=outOnly?data.filter(d=>vis(d)&&Math.abs(d.resid)>thr):data.filter(vis);
+  labelLayer.selectAll('text').data(show).join('text').attr('class','iso-label')
+    .attr('x',d=>x(xval(d))+(showEndem?rScale(d.endem_pct)+3:8))
+    .attr('y',d=>y(d.sp)+3).attr('fill',d=>colorOf[groupOf(d)]).text(d=>d.iso);
+}
+
+function lstsq(X,yv){
+  const n=X.length,k=X[0].length;
+  const XtX=Array.from({length:k},()=>new Array(k).fill(0));
+  const Xty=new Array(k).fill(0);
+  for(let i=0;i<n;i++){for(let a=0;a<k;a++){Xty[a]+=X[i][a]*yv[i];for(let b=0;b<k;b++)XtX[a][b]+=X[i][a]*X[i][b];}}
+  const A=XtX.map((row,i)=>row.concat(Xty[i]));
+  for(let c=0;c<k;c++){
+    let piv=c;for(let r=c+1;r<k;r++)if(Math.abs(A[r][c])>Math.abs(A[piv][c]))piv=r;
+    [A[c],A[piv]]=[A[piv],A[c]];
+    const pv=A[c][c];if(Math.abs(pv)<1e-12)continue;
+    for(let j=c;j<=k;j++)A[c][j]/=pv;
+    for(let r=0;r<k;r++){if(r!==c){const f=A[r][c];for(let j=c;j<=k;j++)A[r][j]-=f*A[c][j];}}
+  }
+  return A.map(row=>row[k]);
+}
+function insulDummies(d){
+  // Continental = reference (0,0); LandBridge=(1,0); Oceanic=(0,1)
+  return [ d.insularity==='LandBridge'?1:0, d.insularity==='Oceanic'?1:0 ];
+}
+function computeRegression(){
+  // logCols entered as log10; linCols entered raw (temp can be negative)
+  const specs=[
+    {name:'Area only',log:['area'],lin:[]},
+    {name:'Area + Rugg + Precip',log:['area','rugged','precip'],lin:[]},
+    {name:'Area + Temp',log:['area'],lin:['temp']},
+    {name:'Area + Precip + Temp',log:['area','precip'],lin:['temp']},
+    {name:'Area + Rugg + Precip + Temp',log:['area','rugged','precip'],lin:['temp']},
+    {name:'Full + Insularity',log:['area','rugged','precip'],lin:['temp'],insul:true},
+    {name:'Full + Insularity + Effort (local specialist + continuity)',log:['area','rugged','precip'],lin:['temp','local','contin'],insul:true,isEffort:true},
+    {name:'… + Access',log:['area','rugged','precip'],lin:['temp','local','contin','access'],insul:true},
+    {name:'Full + Insularity + v3.9 ordinal score (comparison)',log:['area','rugged','precip'],lin:['temp','effort_v39'],insul:true},
+  ];
+  const results=[];
+  specs.forEach(s=>{
+    const X=[],yv=[];
+    data.forEach(d=>{
+      if(d.sp<=0)return;
+      const row=[1];let ok=true;
+      s.log.forEach(c=>{const v=d[c];if(!(v>0))ok=false;else row.push(Math.log10(v));});
+      s.lin.forEach(c=>{const v=d[c];if(v==null||isNaN(v))ok=false;else row.push(+v);});
+      if(s.insul){insulDummies(d).forEach(v=>row.push(v));}
+      if(ok){X.push(row);yv.push(Math.log10(d.sp));}
+    });
+    const k=s.log.length+s.lin.length+(s.insul?2:0);
+    if(X.length<k+2){results.push({...s,r2:null,n:X.length});return;}
+    const beta=lstsq(X,yv);
+    const n=X.length;
+    let ssr=0;const my=d3.mean(yv);let sst=0;
+    for(let i=0;i<n;i++){let p=0;for(let j=0;j<beta.length;j++)p+=beta[j]*X[i][j];ssr+=(yv[i]-p)**2;sst+=(yv[i]-my)**2;}
+    const r2=1-ssr/sst,r2adj=1-(1-r2)*(n-1)/(n-k-1),aic=n*Math.log(ssr/n)+2*(k+1);
+    results.push({...s,r2,r2adj,aic,n,beta});
+    // full model predictions: pick model per predWithEffort toggle
+    const useThis = predWithEffort ? s.isEffort : (s.name==='Full + Insularity');
+    if(useThis){
+      fullModelPred={};
+      data.forEach(d=>{
+        if(d.sp<=0)return;
+        const row=[1];let ok=true;
+        s.log.forEach(c=>{const v=d[c];if(!(v>0))ok=false;else row.push(Math.log10(v));});
+        s.lin.forEach(c=>{const v=d[c];if(v==null||isNaN(v))ok=false;else row.push(+v);});
+        insulDummies(d).forEach(v=>row.push(v));
+        if(ok){let p=0;for(let j=0;j<beta.length;j++)p+=beta[j]*row[j];fullModelPred[d.iso]=Math.pow(10,p);}
+      });
+    }
+  });
+  const valid=results.filter(r=>r.r2!=null);
+  const bestAic=valid.length?Math.min(...valid.map(r=>r.aic)):null;
+  const tb=d3.select('#regtable tbody');tb.html('');
+  results.forEach(r=>{
+    const tr=tb.append('tr');
+    if(r.aic===bestAic)tr.attr('class','best');
+    tr.append('td').text(r.name);
+    if(r.r2==null){tr.append('td').attr('colspan','5').html('<span style="color:var(--tinta-suave)">insufficient n</span>');return;}
+    tr.append('td').text(r.r2.toFixed(3));
+    tr.append('td').text(r.r2adj.toFixed(3));
+    tr.append('td').text(r.aic.toFixed(1));
+    tr.append('td').text(r.n);
+    tr.append('td').html(`<span class="bar" style="width:${Math.round(r.r2*80)}px"></span>`);
+  });
+}
+
+d3.select('#xaxis').on('change',function(){xaxis=this.value;buildAxes();render();});
+d3.select('#groupby').on('change',function(){groupKey=this.value;render();});
+function tog(id,fn){d3.select(id).on('click',function(){fn();this.classList.toggle('on');});}
+tog('#t-resid',()=>{showResid=!showResid;residLayer.transition().duration(250).attr('opacity',showResid?1:0);});
+tog('#t-endem',()=>{showEndem=!showEndem;render();});
+tog('#t-labels',()=>{outOnly=!outOnly;render();});
+tog('#t-effortpred',()=>{predWithEffort=!predWithEffort;computeRegression();buildAxes();render();});
+d3.select('#m-arr').on('click',function(){model='arrhenius';this.classList.add('on');d3.select('#m-gle').classed('on',false);render();});
+d3.select('#m-gle').on('click',function(){model='gleason';this.classList.add('on');d3.select('#m-arr').classed('on',false);render();});
+
+// ===== Formal analysis of the paper =====
+// Values copied by script from the R outputs (analysis/harvestmen_country_richness_output/tables,
+// final run): Table 1, Table 2, Supplementary Tables S1, S2 and S5, smooth terms and Data_S2 (fitted values).
+// Nothing here is recomputed in the browser.
+const PAPER={"cv":[{"model":"Environment + effort","RMSE_log":0.7167,"MAE_log":0.5641,"RMSE":67.347,"MAE":28.2524},{"model":"Environment + effort + spatial field","RMSE_log":0.9416,"MAE_log":0.7481,"RMSE":95.829,"MAE":37.9915},{"model":"Environment","RMSE_log":1.0592,"MAE_log":0.8504,"RMSE":92.8638,"MAE":44.736},{"model":"Area only","RMSE_log":1.1619,"MAE_log":0.9308,"RMSE":102.5733,"MAE":52.7187}],"coef":[{"term":"Log area (1 SD)","estimate_log":0.5668235209843943,"ci_low":0.4315237664770968,"ci_high":0.7021232754916917,"incidence_rate_ratio":1.762659099736673,"irr_ci_low":1.5396017305878027,"irr_ci_high":2.0180330017544814,"p_value":2.1897856216396211e-16},{"term":"Log terrain ruggedness (1 SD)","estimate_log":0.1357123807174356,"ci_low":0.0256083695383338,"ci_high":0.2458163918965374,"incidence_rate_ratio":1.1453524207742185,"irr_ci_low":1.025939080790914,"irr_ci_high":1.2786647787722918,"p_value":0.0156979432339342},{"term":"Land-bridge island vs. continental","estimate_log":-0.0351597740679812,"ci_low":-0.4321610585480141,"ci_high":0.3618415104120516,"incidence_rate_ratio":0.965451149876358,"irr_ci_low":0.6491048243853281,"irr_ci_high":1.43597133741878,"p_value":0.8621922365981527},{"term":"Oceanic island vs. continental","estimate_log":0.0397198685827893,"ci_low":-0.313783982220201,"ci_high":0.3932237193857796,"incidence_rate_ratio":1.0405192512294423,"irr_ci_low":0.7306768503035697,"irr_ci_high":1.481749848416937,"p_value":0.8256947005459251},{"term":"Local specialist activity (one level)","estimate_log":0.1286036579826438,"ci_low":-0.0277257199392696,"ci_high":0.2849330359045573,"incidence_rate_ratio":1.1372392991131506,"irr_ci_low":0.9726551101210614,"irr_ci_high":1.3296729847914928,"p_value":0.1068781512729652},{"term":"Collecting continuity (one level)","estimate_log":0.8300098748979424,"ci_low":0.6556178293769466,"ci_high":1.0044019204189385,"incidence_rate_ratio":2.293341386664508,"irr_ci_low":1.926332294480184,"irr_ci_high":2.730273863371806,"p_value":1.0736141222523951e-20}],"smooth":[{"term":"te(temperature_z,log_precipitation_z)","edf":2.7343379027618147,"reference_df":15,"chi_square":110.34179313122732,"p_value":0.0},{"term":"s(x_sphere,y_sphere,z_sphere)","edf":6.500541022065455,"reference_df":33,"chi_square":11.284319090216032,"p_value":0.0428972846764529}],"fit":{"n_countries":142,"negative_binomial_theta":4.136826222588829,"adjusted_R2":0.7614538157948985,"deviance_explained":0.8229356320671523,"AIC":1242.247406078117,"spatial_field_edf":6.500541022065455,"climate_surface_edf":2.7343379027618147},"moran":[{"model":"Environment","Moran_I":0.0429404684767865,"permutation_p":0.244,"n_permutations":999},{"model":"Environment + effort","Moran_I":0.0121953488024492,"permutation_p":0.642,"n_permutations":999},{"model":"Environment + effort + spatial field","Moran_I":-0.0529896604295754,"permutation_p":0.282,"n_permutations":999}],"coding":[{"model":"Local specialist + collecting continuity (primary)","AIC":1241.0387453389574,"deviance_explained":0.8045223623873404,"delta_AIC":1.7267550719043356,"cv_RMSE":67.34700946706099,"cv_RMSE_log":0.7167377873116908,"cv_MAE_log":0.5641134660613014},{"model":"Collecting continuity only","AIC":1239.311990267053,"deviance_explained":0.804830246154486,"delta_AIC":0.0,"cv_RMSE":68.9032450412519,"cv_RMSE_log":0.7178919243791315,"cv_MAE_log":0.5556144057443172},{"model":"Local specialist only","AIC":1314.6645568386334,"deviance_explained":0.6655846437365662,"delta_AIC":75.35256657158038,"cv_RMSE":78.85033421196347,"cv_RMSE_log":0.9335274404931286,"cv_MAE_log":0.736042748551674},{"model":"Summed 0-4 index","AIC":1262.8911974917287,"deviance_explained":0.759813505130316,"delta_AIC":23.579207224675656,"cv_RMSE":63.63766571981831,"cv_RMSE_log":0.7854657055940992,"cv_MAE_log":0.6368849558121644},{"model":"Summed index as five-level factor","AIC":1249.839156901421,"deviance_explained":0.7977284188561815,"delta_AIC":10.527166634367632,"cv_RMSE":68.41571677912044,"cv_RMSE_log":0.7313987004800102,"cv_MAE_log":0.577291629915474}],"fitted":{"BRA":[285.07,464.69,554.39],"VEN":[125.87,315.16,326.86],"IDN":[219.57,348.02,380.34],"USA":[260.19,191.51,180.34],"MEX":[96.53,212.56,221.81],"AUS":[106.49,183.9,180.41],"IND":[138.99,108.87,117.81],"NZL":[140.76,111.08,109.47],"COL":[167.84,337.94,346.97],"ZAF":[61.58,118.54,104.13],"MYS":[118.68,112.12,121.03],"PER":[160.25,193.35,197.9],"ECU":[85.66,156.97,155.9],"MMR":[117.7,102.33,106.29],"ITA":[73.78,95.39,105.79],"COD":[147.44,101.96,91.79],"NPL":[86.75,95.46,84.67],"CRI":[53.0,67.98,64.78],"ESP":[66.67,107.2,104.26],"PHL":[101.7,105.18,107.84],"CHL":[120.1,106.77,85.38],"CHN":[191.54,171.81,136.93],"FRA":[96.69,107.86,106.05],"JPN":[170.34,126.92,111.25],"TUR":[81.18,115.46,124.03],"THA":[91.2,95.6,96.34],"ARG":[124.22,155.5,136.89],"TZA":[74.52,62.09,54.64],"RUS":[44.6,61.8,73.88],"HRV":[50.95,54.19,58.5],"PNG":[128.76,45.45,45.86],"GRC":[42.07,67.21,76.85],"CUB":[37.28,46.67,46.74],"PAN":[54.04,68.64,65.79],"SVN":[43.3,56.8,62.08],"AUT":[51.71,67.62,75.03],"MDG":[84.25,68.74,65.81],"BIH":[49.63,52.88,57.94],"MNE":[33.89,40.23,44.45],"GEO":[52.48,71.11,72.05],"GTM":[57.06,63.78,61.64],"BGR":[38.27,66.18,73.21],"CMR":[81.75,74.44,70.08],"DEU":[63.03,75.94,75.33],"CHE":[37.76,49.37,53.38],"ROU":[49.52,65.65,71.35],"BOL":[99.89,27.91,31.61],"SRB":[40.25,66.53,73.63],"UKR":[55.77,24.57,25.97],"CIV":[59.15,62.11,56.46],"SUR":[68.18,30.15,32.78],"AZE":[24.7,58.65,55.81],"CZE":[29.41,49.45,50.89],"POL":[44.97,59.77,61.01],"CAN":[33.99,51.49,63.34],"HUN":[30.83,45.52,47.99],"GUY":[78.07,31.75,34.47],"SVK":[29.34,44.89,47.23],"TWN":[42.54,44.62,40.67],"VNM":[78.31,35.65,35.98],"NLD":[23.8,31.53,28.38],"ALB":[40.28,22.63,25.79],"PRT":[40.97,64.11,59.85],"BEL":[29.08,43.83,40.54],"MKD":[21.28,16.04,17.63],"GBR":[87.09,73.76,68.51],"GNQ":[33.85,18.97,17.33],"NCL":[20.92,30.31,30.5],"LUX":[10.99,22.31,20.5],"IRN":[36.88,36.38,36.58],"DNK":[22.92,35.82,32.33],"ETH":[78.08,71.44,70.26],"KEN":[50.63,55.36,48.94],"BLZ":[28.01,41.58,38.27],"DZA":[19.19,11.31,11.94],"SGP":[6.59,12.29,12.46],"LKA":[37.96,21.52,25.2],"TTO":[14.43,12.07,12.95],"NOR":[43.23,54.68,56.92],"MAR":[29.24,30.13,29.68],"PRY":[57.56,51.72,56.33],"URY":[63.03,40.74,40.14],"SWE":[32.06,39.56,38.79],"UGA":[49.71,51.58,46.41],"IRL":[53.74,48.41,42.01],"RWA":[25.63,28.23,23.8],"KOS":[16.1,5.65,6.29],"KAZ":[40.33,23.74,20.12],"AGO":[96.15,29.21,27.46],"SYC":[5.1,7.87,7.52],"MOZ":[70.15,27.93,24.51],"SLV":[24.18,17.33,16.45],"BLR":[35.57,6.74,7.08],"LVA":[21.74,4.83,4.85],"GHA":[50.09,25.12,22.81],"FIN":[23.02,34.43,34.55],"TUN":[15.24,20.08,23.91],"GUF":[55.81,25.41,27.69],"KGZ":[18.55,15.32,13.97],"ISR":[6.76,5.52,6.3],"HTI":[24.09,16.92,17.57],"GIN":[69.39,31.79,30.52],"HND":[52.28,27.81,27.11],"TJK":[26.77,18.06,16.55],"PRI":[18.11,13.91,14.38],"EST":[16.91,22.27,21.01],"TGO":[27.62,17.46,15.78],"BRN":[21.12,14.75,15.12],"JAM":[20.19,15.82,16.07],"STP":[7.71,8.36,8.15],"DOM":[29.95,18.35,19.26],"NAM":[31.47,13.65,12.61],"KOR":[82.61,31.21,23.18],"MNG":[19.75,15.62,13.08],"COG":[67.32,24.85,22.72],"LTU":[22.91,11.91,11.83],"PAK":[31.91,15.58,15.89],"GAB":[67.83,26.84,24.58],"SLB":[42.19,25.18,24.7],"BDI":[23.54,28.12,23.91],"LBN":[13.74,6.72,7.27],"TKM":[14.19,16.28,14.82],"UZB":[19.85,18.87,16.2],"BTN":[83.24,12.46,11.24],"EGY":[4.82,5.02,4.84],"CYP":[7.65,12.99,16.44],"LBY":[9.44,16.34,16.88],"PRK":[50.03,9.5,7.47],"FJI":[28.39,18.13,18.15],"FSM":[11.13,11.61,10.61],"FRO":[11.52,17.45,15.42],"GNB":[27.61,19.04,17.15],"ARM":[15.66,5.61,5.52],"SYR":[17.86,8.76,10.02],"AFG":[40.19,13.08,11.65],"IRQ":[17.41,10.53,11.6],"MTQ":[8.84,9.44,9.73],"MUS":[9.47,8.0,7.53],"BGD":[57.05,24.58,24.94],"ZWE":[42.91,18.4,16.51],"REU":[10.48,7.2,6.65],"LAO":[70.83,33.09,33.78]}};
+let pmK=1, pmSort={key:'ratio',desc:true};
+const PM_LABEL=['environment','environment + effort','environment + effort + spatial field'];
+const PM_CONT_COL={0:'#E0A94C',1:'#C25A3E',2:'#5A3A52'};
+function f2(v,dg){return (+v).toFixed(dg);}
+function pCell(p){return p<0.001?'< 0.001':(+p).toFixed(3);}
+function pEq(p){return p<0.001?'p < 0.001':'p = '+(+p).toFixed(3);}
+function initPaperModel(){
+  const maxR=d3.max(PAPER.cv,r=>r.RMSE_log);
+  const cv=d3.select('#pm-cv tbody');cv.html('');
+  PAPER.cv.forEach((r,i)=>{const tr=cv.append('tr');if(i===0)tr.attr('class','best');
+    tr.append('td').text(r.model);
+    tr.append('td').text(f2(r.RMSE_log,2));tr.append('td').text(f2(r.MAE_log,2));
+    tr.append('td').text(f2(r.RMSE,1));tr.append('td').text(f2(r.MAE,1));
+    tr.append('td').html(`<span class="bar" style="width:${Math.round(r.RMSE_log/maxR*80)}px;background:var(--tijolo-claro)"></span>`);
+  });
+  const cb=d3.select('#pm-coef tbody');cb.html('');
+  PAPER.coef.forEach(r=>{const tr=cb.append('tr');
+    tr.append('td').text(r.term);
+    tr.append('td').text(`${f2(r.estimate_log,3)} (${f2(r.ci_low,3)} to ${f2(r.ci_high,3)})`);
+    tr.append('td').text(`${f2(r.incidence_rate_ratio,2)} (${f2(r.irr_ci_low,2)}–${f2(r.irr_ci_high,2)})`);
+    tr.append('td').text(pCell(r.p_value));
+  });
+  const clim=PAPER.smooth.find(s=>s.term.startsWith('te(')), sp=PAPER.smooth.find(s=>s.term.startsWith('s(x_sphere')), ft=PAPER.fit;
+  d3.select('#pm-fit').text(`Temperature × precipitation surface: edf = ${f2(clim.edf,2)}, ${pEq(clim.p_value)}. Spatial field: edf = ${f2(sp.edf,2)}, ${pEq(sp.p_value)}. Deviance explained = ${f2(100*ft.deviance_explained,1)}%; adjusted R² = ${f2(ft.adjusted_R2,3)}; θ = ${f2(ft.negative_binomial_theta,2)}; AIC = ${f2(ft.AIC,1)}; n = ${ft.n_countries}. Rate ratio = factor by which expected richness changes per standard deviation (area, ruggedness) or per rubric level (effort); insularity is relative to continental countries.`);
+  const kb=d3.select('#pm-coding tbody');kb.html('');
+  PAPER.coding.forEach(r=>{const tr=kb.append('tr');if(/primary/.test(r.model))tr.attr('class','best');
+    tr.append('td').text(r.model);tr.append('td').text(f2(r.AIC,1));tr.append('td').text(f2(r.delta_AIC,1));
+    tr.append('td').text(f2(100*r.deviance_explained,1)+'%');tr.append('td').text(f2(r.cv_RMSE_log,3));
+  });
+  const mb=d3.select('#pm-moran tbody');mb.html('');
+  PAPER.moran.forEach(r=>{const tr=mb.append('tr');
+    tr.append('td').text(r.model);tr.append('td').text(f2(r.Moran_I,3));tr.append('td').text(pCell(r.permutation_p));
+  });
+  d3.selectAll('#pm-seg button').on('click',function(){pmK=+this.dataset.k;
+    d3.selectAll('#pm-seg button').classed('on',false);this.classList.add('on');drawPaperFit();});
+  d3.selectAll('#pm-countries th[data-s]').on('click',function(){const k=this.dataset.s;
+    pmSort=pmSort.key===k?{key:k,desc:!pmSort.desc}:{key:k,desc:k!=='country'};drawPaperTable();});
+  d3.select('#pm-export').on('click',exportPaperFit);
+  drawPaperFit();
+}
+function pmRows(){
+  return data.filter(d=>PAPER.fitted[d.iso]).map(d=>{const f=PAPER.fitted[d.iso][pmK];
+    return {d,iso:d.iso,country:d.country,obs:d.sp,fit:f,ratio:d.sp/f};});
+}
+function drawPaperFit(){
+  const rows=pmRows();
+  const PW=900,PH=470,pm={t:16,r:24,b:56,l:64},pw=PW-pm.l-pm.r,ph=PH-pm.t-pm.b;
+  d3.select('#pm-chart').selectAll('*').remove();
+  const sv=d3.select('#pm-chart').append('svg').attr('viewBox',`0 0 ${PW} ${PH}`).attr('width','100%')
+    .attr('role','img').attr('aria-label','Observed versus fitted richness, '+PM_LABEL[pmK]+' count model, log scales');
+  const gg=sv.append('g').attr('transform',`translate(${pm.l},${pm.t})`);
+  const lo=2,hi=1500;
+  const xs=d3.scaleLog().domain([lo,hi]).range([0,pw]),ys=d3.scaleLog().domain([lo,hi]).range([ph,0]);
+  const tk=[3,10,30,100,300,1000];
+  gg.selectAll('.gx').data(tk).join('line').attr('x1',xs).attr('x2',xs).attr('y1',0).attr('y2',ph).attr('stroke','#D9CEBC');
+  gg.selectAll('.gy').data(tk).join('line').attr('y1',ys).attr('y2',ys).attr('x1',0).attr('x2',pw).attr('stroke','#D9CEBC');
+  gg.selectAll('.tx').data(tk).join('text').attr('class','tick-label').attr('x',xs).attr('y',ph+18).attr('text-anchor','middle').text(d=>d);
+  gg.selectAll('.ty').data(tk).join('text').attr('class','tick-label').attr('x',-10).attr('y',d=>ys(d)+4).attr('text-anchor','end').text(d=>d);
+  gg.append('text').attr('class','axis-label').attr('x',pw/2).attr('y',ph+44).attr('text-anchor','middle').text('Fitted richness ('+PM_LABEL[pmK]+' count model)');
+  gg.append('text').attr('class','axis-label').attr('transform','rotate(-90)').attr('x',-ph/2).attr('y',-46).attr('text-anchor','middle').text('Recorded richness');
+  gg.append('line').attr('x1',xs(lo)).attr('y1',ys(lo)).attr('x2',xs(hi)).attr('y2',ys(hi))
+    .attr('stroke','#5C6B3C').attr('stroke-width',1.5).attr('stroke-dasharray','5,4').attr('opacity',0.7);
+  gg.selectAll('circle').data(rows,r=>r.iso).join('circle')
+    .attr('cx',r=>xs(Math.max(lo,r.fit))).attr('cy',r=>ys(r.obs)).attr('r',5.2)
+    .attr('fill',r=>PM_CONT_COL[r.d.contin]||'#999').attr('fill-opacity',0.9).attr('stroke','#FCFAF5').attr('stroke-width',1.2)
+    .append('title').text(r=>`${r.country} (${r.iso})\nRecorded ${r.obs} · fitted ${r.fit.toFixed(1)} · ratio ${r.ratio.toFixed(2)}\nCollecting continuity ${r.d.contin} · local specialist ${r.d.local}`);
+  gg.selectAll('.pl').data(rows.filter(r=>Math.abs(Math.log10(r.ratio))>0.3)).join('text').attr('class','iso-label')
+    .attr('x',r=>xs(Math.max(lo,r.fit))+7).attr('y',r=>ys(r.obs)+3).attr('fill',r=>PM_CONT_COL[r.d.contin]||'#999').text(r=>r.iso);
+  const lg=sv.append('g').attr('transform',`translate(${pm.l+12},${pm.t+10})`);
+  lg.append('text').attr('class','tick-label').attr('x',0).attr('y',0).text('Collecting continuity:');
+  [0,1,2].forEach((v,i)=>{lg.append('circle').attr('cx',128+i*44).attr('cy',-4).attr('r',5).attr('fill',PM_CONT_COL[v]);
+    lg.append('text').attr('class','tick-label').attr('x',136+i*44).attr('y',0).text(v);});
+  lg.append('text').attr('class','tick-label').attr('x',0).attr('y',16).text('Labelled: recorded richness more than 2× above or below the fitted value');
+  drawPaperTable();
+}
+function drawPaperTable(){
+  const rows=pmRows(),k=pmSort.key,s=pmSort.desc?-1:1;
+  rows.sort((a,b)=>k==='country'?s*a.country.localeCompare(b.country):s*(a[k]-b[k]));
+  d3.selectAll('#pm-countries th[data-s]').each(function(){const base=this.textContent.replace(/ [▲▼]$/,'');
+    this.textContent=base+(this.dataset.s===k?(pmSort.desc?' ▼':' ▲'):'');});
+  const tb=d3.select('#pm-countries tbody');tb.html('');
+  rows.forEach(r=>{const tr=tb.append('tr');
+    tr.append('td').text(`${r.country} (${r.iso})`);tr.append('td').text(r.obs);
+    tr.append('td').text(r.fit.toFixed(1));tr.append('td').text(r.ratio.toFixed(2));
+    tr.append('td').text(r.d.contin);tr.append('td').text(r.d.local);});
+}
+function exportPaperFit(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const out=['country,iso,observed,local_specialist,collecting_continuity,fitted_environment,fitted_environment_effort,fitted_spatial,ratio_environment,ratio_environment_effort,ratio_spatial'];
+  data.filter(d=>PAPER.fitted[d.iso]).forEach(d=>{const f=PAPER.fitted[d.iso];
+    out.push([q(d.country),d.iso,d.sp,d.local,d.contin,f[0],f[1],f[2],(d.sp/f[0]).toFixed(3),(d.sp/f[1]).toFixed(3),(d.sp/f[2]).toFixed(3)].join(','));});
+  const blob=new Blob([out.join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='SARDAUKAR_paper_model_fitted.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+// ===== PCA biplot =====
+let pcaColor='climate';
+const PCAVARS_ENV=[
+  {key:'area', label:'log area', f:d=>d.area>0?Math.log10(d.area):null},
+  {key:'rugg', label:'log rugg', f:d=>d.rugged>0?Math.log10(d.rugged):0},
+  {key:'precip', label:'log precip', f:d=>d.precip>0?Math.log10(d.precip):null},
+  {key:'temp', label:'temp', f:d=>d.temp},
+  {key:'forest', label:'forest %', f:d=>d.forest}
+];
+const PCAVAR_EFFORT={key:'effort', label:'effort index', f:d=>d.effort};
+let pcaWithEffort=false;
+function pcaVars(){return pcaWithEffort?[...PCAVARS_ENV,PCAVAR_EFFORT]:PCAVARS_ENV;}
+let pcaModel=null;
+
+function jacobiEig(A){ // symmetric eigen-decomposition (A is n x n array of arrays)
+  const n=A.length; let V=[],a=A.map(r=>r.slice());
+  for(let i=0;i<n;i++){V.push(new Array(n).fill(0));V[i][i]=1;}
+  for(let sweep=0;sweep<100;sweep++){
+    let off=0; for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]*a[p][q];
+    if(off<1e-12)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+      if(Math.abs(a[p][q])<1e-15)continue;
+      const phi=0.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]);
+      const c=Math.cos(phi),s=Math.sin(phi);
+      for(let i=0;i<n;i++){const aip=a[i][p],aiq=a[i][q];a[i][p]=c*aip-s*aiq;a[i][q]=s*aip+c*aiq;}
+      for(let i=0;i<n;i++){const api=a[p][i],aqi=a[q][i];a[p][i]=c*api-s*aqi;a[q][i]=s*api+c*aqi;}
+      for(let i=0;i<n;i++){const vip=V[i][p],viq=V[i][q];V[i][p]=c*vip-s*viq;V[i][q]=s*vip+c*viq;}
+    }
+  }
+  const vals=a.map((r,i)=>r[i]);
+  return {vals,vecs:V};
+}
+
+function computePCA(){
+  // build complete-case matrix
+  const rowsM=[],kept=[];
+  data.forEach(d=>{
+    const v=pcaVars().map(p=>p.f(d));
+    if(v.every(x=>x!=null&&!isNaN(x))){rowsM.push(v);kept.push(d);}
+  });
+  const n=rowsM.length,m=pcaVars().length;
+  const mean=[],std=[];
+  for(let j=0;j<m;j++){let s=0;for(let i=0;i<n;i++)s+=rowsM[i][j];mean[j]=s/n;}
+  for(let j=0;j<m;j++){let s=0;for(let i=0;i<n;i++)s+=(rowsM[i][j]-mean[j])**2;std[j]=Math.sqrt(s/(n-1));}
+  const Z=rowsM.map(r=>r.map((x,j)=>(x-mean[j])/std[j]));
+  // covariance (of standardized = correlation)
+  const C=[];for(let a=0;a<m;a++){C.push(new Array(m).fill(0));}
+  for(let a=0;a<m;a++)for(let b=0;b<m;b++){let s=0;for(let i=0;i<n;i++)s+=Z[i][a]*Z[i][b];C[a][b]=s/(n-1);}
+  const {vals,vecs}=jacobiEig(C);
+  // sort eigen descending
+  const order=vals.map((v,i)=>i).sort((x,y)=>vals[y]-vals[x]);
+  const ev=order.map(i=>vals[i]);
+  const totv=ev.reduce((a,b)=>a+b,0);
+  // loadings for PC1,PC2 (columns of vecs at sorted indices)
+  const load=pcaVars().map((p,j)=>[vecs[j][order[0]],vecs[j][order[1]]]);
+  // scores
+  const scores=Z.map(z=>[
+    z.reduce((s,zz,j)=>s+zz*vecs[j][order[0]],0),
+    z.reduce((s,zz,j)=>s+zz*vecs[j][order[1]],0)
+  ]);
+  pcaModel={kept,scores,load,explained:[ev[0]/totv,ev[1]/totv]};
+  d3.select('#pca-var').text(((ev[0]+ev[1])/totv*100).toFixed(0)+'%');
+  drawPCA();
+}
+
+function pcaColorOf(d){
+  const climC={'Tropical':'#1B7837','Temperate':'#E8B500','Medit/DryCont':'#D6291E','Cold':'#3E8FD0'};
+  const insC={'Continental':'#9C7A4B','LandBridge':'#3E8E7E','Oceanic':'#B5572B'};
+  if(pcaColor==='climate')return climC[d.climate]||'#999';
+  if(pcaColor==='climins')return climInsColor(d.climate+' · '+d.insularity);
+  if(pcaColor==='insularity')return insC[d.insularity]||'#999';
+  if(pcaColor==='effort'){
+    // sequential ramp 0 (pale) -> 4 (deep purple): effort index = local specialist + collecting continuity
+    const e=d.effort;
+    if(e==null)return '#ccc';
+    const ramp={0:'#EDE4F0',1:'#C9A8D4',2:'#9E6BB0',3:'#6E3D86',4:'#43205A'};
+    return ramp[e]||'#999';
+  }
+  // residual against the FULL model (log10 obs - log10 fullModelPred) — the scientifically meaningful residual
+  const pred=fullModelPred[d.iso];
+  const r=(pred&&d.sp>0)?(Math.log10(d.sp)-Math.log10(pred)):0;
+  const t=Math.max(-1,Math.min(1,r/0.5));
+  if(t<0){const k=-t; // under-predicted region -> blue
+    return `rgb(${Math.round(70+150*(1-k))},${Math.round(110+130*(1-k))},${Math.round(180+40*(1-k))})`;}
+  const k=t; // over-predicted -> red
+  return `rgb(${Math.round(190+30*k)},${Math.round(120*(1-k)+60*k)},${Math.round(90*(1-k)+50*k)})`;
+}
+
+function drawPCA(){
+  if(!pcaModel)return;
+  d3.select('#pca-chart').selectAll('*').remove();
+  const W=700,H=460,pad=40;
+  const svg=d3.select('#pca-chart').append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').style('max-width','700px');
+  const xs=pcaModel.scores.map(s=>s[0]),ys=pcaModel.scores.map(s=>s[1]);
+  const xext=Math.max(...xs.map(Math.abs)),yext=Math.max(...ys.map(Math.abs));
+  const ext=Math.max(xext,yext)*1.1;
+  const sx=v=>pad+(v+ext)/(2*ext)*(W-2*pad);
+  const sy=v=>H-pad-(v+ext)/(2*ext)*(H-2*pad);
+  // axes
+  svg.append('line').attr('x1',sx(0)).attr('x2',sx(0)).attr('y1',pad).attr('y2',H-pad).attr('stroke','var(--linha)');
+  svg.append('line').attr('x1',pad).attr('x2',W-pad).attr('y1',sy(0)).attr('y2',sy(0)).attr('stroke','var(--linha)');
+  svg.append('text').attr('x',W-pad).attr('y',sy(0)-6).attr('text-anchor','end').attr('font-size',11).attr('fill','var(--tinta-suave)').text(`PC1 (${(pcaModel.explained[0]*100).toFixed(0)}%)`);
+  svg.append('text').attr('x',sx(0)+6).attr('y',pad+10).attr('font-size',11).attr('fill','var(--tinta-suave)').text(`PC2 (${(pcaModel.explained[1]*100).toFixed(0)}%)`);
+  // points
+  svg.selectAll('circle.pc').data(pcaModel.kept.map((d,i)=>({d,s:pcaModel.scores[i]}))).join('circle')
+    .attr('class','pc').attr('cx',p=>sx(p.s[0])).attr('cy',p=>sy(p.s[1])).attr('r',4)
+    .attr('fill',p=>pcaColorOf(p.d)).attr('opacity',.85).attr('stroke','rgba(60,50,40,.55)').attr('stroke-width',.6)
+    .append('title').text(p=>`${p.d.country} (${p.d.iso})\n${p.d.sp} spp · ${p.d.climate} · ${p.d.insularity}`);
+  // variable arrows (loadings), scaled to plot
+  const arrowScale=ext*0.85;
+  pcaVars().forEach((p,j)=>{
+    const lx=pcaModel.load[j][0]*arrowScale, ly=pcaModel.load[j][1]*arrowScale;
+    svg.append('line').attr('x1',sx(0)).attr('y1',sy(0)).attr('x2',sx(lx)).attr('y2',sy(ly))
+      .attr('stroke','#8A3D2E').attr('stroke-width',1.6).attr('opacity',.85);
+    svg.append('text').attr('x',sx(lx*1.08)).attr('y',sy(ly*1.08)).attr('font-size',11).attr('font-weight',600)
+      .attr('fill','#8A3D2E').attr('text-anchor',lx<0?'end':'start').text(p.label);
+  });
+  const hints={climate:'Points coloured by climate group. Tropical countries cluster where precipitation and forest arrows point.',
+    climins:'Points coloured by the crossed Climate × Insularity group, using the same palette as the main chart.',
+    insularity:'Points coloured by insularity. Oceanic islands often sit apart along the axes.',
+    residual:'Points coloured by model residual (blue = fewer species than predicted, red = more). If the strong residuals clustered in one region of environmental space, an unmeasured factor (e.g. sampling effort) would be implied.',
+    effort:'Points coloured by research effort (pale = barely studied, deep = exhaustively studied). If effort does not align with the environmental axes, it is an independent dimension — the signal the environmental model cannot capture.'};
+  // legend keyed to current colour mode
+  const leg=d3.select('#pca-legend');leg.html('');
+  function swatch(color,label){
+    const it=leg.append('span').style('display','inline-flex').style('align-items','center').style('gap','5px');
+    it.append('span').style('width','12px').style('height','12px').style('border-radius','50%').style('background',color).style('display','inline-block').style('border','.5px solid #fff');
+    it.append('span').text(label).style('color','var(--tinta-suave)');
+  }
+  if(pcaColor==='climate'){
+    [['#1B7837','Tropical'],['#E8B500','Temperate'],['#D6291E','Medit/Dry'],['#3E8FD0','Cold']].forEach(c=>swatch(c[0],c[1]));
+  }else if(pcaColor==='climins'){
+    CLIMINS_ORDER.forEach(g=>{ if(data.some(d=>(d.climate+' · '+d.insularity)===g)) swatch(CLIMINS_COLOR[g],g.replace('Medit/DryCont','Med/Dry').replace('Continental','Cont').replace('LandBridge','LB').replace('Oceanic','Oc')); });
+  }else if(pcaColor==='insularity'){
+    [['#9C7A4B','Continental'],['#3E8E7E','Land-bridge'],['#B5572B','Oceanic']].forEach(c=>swatch(c[0],c[1]));
+  }else if(pcaColor==='effort'){
+    [['#EDE4F0','0 (barely studied)'],['#C9A8D4','1'],['#9E6BB0','2'],['#6E3D86','3'],['#43205A','4 (continuous, local school)']].forEach(c=>swatch(c[0],c[1]));
+  }else{
+    swatch('rgb(70,110,180)','Fewer than predicted (under)');
+    swatch('rgb(220,180,140)','≈ predicted');
+    swatch('rgb(220,120,60)','More than predicted (over)');
+  }
+  d3.select('#pca-hint').text(hints[pcaColor]);
+}
+
+function pcaTog(id,mode){d3.select(id).on('click',function(){pcaColor=mode;
+  ['#pca-clim','#pca-climins','#pca-insul','#pca-resid','#pca-effort'].forEach(s=>d3.select(s).classed('on',false));
+  this.classList.add('on');drawPCA();});}
+pcaTog('#pca-clim','climate');pcaTog('#pca-climins','climins');pcaTog('#pca-insul','insularity');pcaTog('#pca-resid','residual');pcaTog('#pca-effort','effort');
+d3.select('#pca-includeeffort').on('click',function(){pcaWithEffort=!pcaWithEffort;this.classList.toggle('on');computePCA();});
+
+// ===== Module 1: free scatter =====
+let fsX='area',fsY='sp';
+function initFreeScatter(){
+  const selX=document.getElementById('fs-x'),selY=document.getElementById('fs-y');
+  VARLIST.forEach(v=>{
+    selX.insertAdjacentHTML('beforeend',`<option value="${v.key}">${v.label}</option>`);
+    selY.insertAdjacentHTML('beforeend',`<option value="${v.key}">${v.label}</option>`);
+  });
+  selX.value=fsX; selY.value=fsY;
+  selX.onchange=()=>{fsX=selX.value;drawFreeScatter();};
+  selY.onchange=()=>{fsY=selY.value;drawFreeScatter();};
+  drawFreeScatter();
+}
+function drawFreeScatter(){
+  const W=700,H=420,pad=58;
+  d3.select('#fs-chart').selectAll('*').remove();
+  const pts=data.map(d=>({d,x:vval(d,fsX),y:vval(d,fsY)})).filter(p=>p.x!=null&&p.y!=null);
+  if(pts.length===0){
+    const xm0=VARLIST.find(v=>v.key===fsX),ym0=VARLIST.find(v=>v.key===fsY);
+    const culprit = data.every(d=>vval(d,fsX)==null) ? xm0.label : ym0.label;
+    d3.select('#fs-chart').html(`<div style="padding:30px;color:#b3541e;font-size:13px">No data for <b>${culprit}</b>. This usually means the loaded CSV is missing that column — make sure SARDAUKAR_data.csv is the current version (with the research_effort column).</div>`);
+    d3.select('#fs-r').text('');
+    return;
+  }
+  const xm=VARLIST.find(v=>v.key===fsX),ym=VARLIST.find(v=>v.key===fsY);
+  const xs=pts.map(p=>xm.log?Math.log10(p.x):p.x), ys=pts.map(p=>ym.log?Math.log10(p.y):p.y);
+  const xe=[Math.min(...xs),Math.max(...xs)],ye=[Math.min(...ys),Math.max(...ys)];
+  const sx=v=>pad+(v-xe[0])/(xe[1]-xe[0]||1)*(W-2*pad);
+  const sy=v=>H-pad-(v-ye[0])/(ye[1]-ye[0]||1)*(H-2*pad);
+  const svg=d3.select('#fs-chart').append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').style('max-width','700px');
+  // axes
+  svg.append('line').attr('x1',pad).attr('y1',H-pad).attr('x2',W-pad).attr('y2',H-pad).attr('stroke','var(--linha)');
+  svg.append('line').attr('x1',pad).attr('y1',pad).attr('x2',pad).attr('y2',H-pad).attr('stroke','var(--linha)');
+  svg.append('text').attr('x',W/2).attr('y',H-12).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--tinta-suave)').text(xm.label+(xm.log?' (log)':''));
+  svg.append('text').attr('transform',`translate(16,${H/2}) rotate(-90)`).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--tinta-suave)').text(ym.label+(ym.log?' (log)':''));
+  // regression line
+  const n=xs.length,mx=d3.mean(xs),my=d3.mean(ys);
+  let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;}
+  const slope=sxy/sxx,intc=my-slope*mx;
+  const r=sxy/Math.sqrt(sxx*ys.reduce((s,v)=>s+(v-my)**2,0));
+  svg.append('line').attr('x1',sx(xe[0])).attr('y1',sy(intc+slope*xe[0])).attr('x2',sx(xe[1])).attr('y2',sy(intc+slope*xe[1])).attr('stroke','#8A3D2E').attr('stroke-width',1.5).attr('stroke-dasharray','5,4').attr('opacity',.7);
+  // points
+  svg.selectAll('circle').data(pts).join('circle')
+    .attr('cx',p=>sx(xm.log?Math.log10(p.x):p.x)).attr('cy',p=>sy(ym.log?Math.log10(p.y):p.y)).attr('r',4)
+    .attr('fill',p=>climColor(p.d.climate)).attr('opacity',.8).attr('stroke','rgba(60,50,40,.5)').attr('stroke-width',.5)
+    .append('title').text(p=>`${p.d.country} (${p.d.iso})\n${xm.label}: ${p.x}\n${ym.label}: ${p.y}`);
+  d3.select('#fs-r').text(`r = ${r.toFixed(3)}   r² = ${(r*r).toFixed(3)}   (n=${n})`);
+  // colour legend (points coloured by climate)
+  const leg=d3.select('#fs-legend');leg.html('');
+  leg.append('span').style('color','var(--tinta-suave)').text('Colour = climate:');
+  [['#1B7837','Tropical'],['#E8B500','Temperate'],['#D6291E','Medit/Dry'],['#3E8FD0','Cold']].forEach(c=>{
+    const it=leg.append('span').style('display','inline-flex').style('align-items','center').style('gap','5px');
+    it.append('span').style('width','11px').style('height','11px').style('border-radius','50%').style('background',c[0]).style('display','inline-block').style('border','.5px solid rgba(60,50,40,.4)');
+    it.append('span').style('color','var(--tinta-suave)').text(c[1]);
+  });
+}
+function climColor(c){return {'Tropical':'#1B7837','Temperate':'#E8B500','Medit/DryCont':'#D6291E','Cold':'#3E8FD0'}[c]||'#999';}
+
+// ===== Module 2: model builder =====
+function initModelBuilder(){
+  const labs={area:'Area',rugged:'Ruggedness',precip:'Precipitation',temp:'Temperature',forest:'Forest',insul:'Insularity',local:'Local specialist',contin:'Collecting continuity',access:'Access',effort_v39:'Effort v3.9 (comparison)'};
+  const box=d3.select('#mb-toggles');
+  Object.keys(labs).forEach(k=>{
+    const b=box.append('button').attr('class','tog'+(modelPreds[k]?' on':'')).text(labs[k]);
+    b.on('click',function(){modelPreds[k]=!modelPreds[k];this.classList.toggle('on');runModelBuilder();});
+  });
+  runModelBuilder();
+}
+function runModelBuilder(){
+  const yv=[],X=[];
+  const active=Object.keys(modelPreds).filter(k=>modelPreds[k]);
+  data.forEach(d=>{
+    if(!(d.sp>0))return;
+    const row=[1];let ok=true;
+    for(const k of active){
+      if(k==='insul'){row.push(d.insularity==='LandBridge'?1:0);row.push(d.insularity==='Oceanic'?1:0);continue;}
+      let v=vval(d,k);if(v==null){ok=false;break;}
+      const meta=VARLIST.find(x=>x.key===k);row.push(meta&&meta.log?Math.log10(v):v);
+    }
+    if(ok){X.push(row);yv.push(Math.log10(d.sp));}
+  });
+  const n=yv.length;
+  // OLS
+  const XT=transpose(X),XTX=matmul(XT,X),XTy=matvec(XT,yv);
+  let beta;try{beta=solve(XTX,XTy);}catch(e){d3.select('#mb-result').html('<span style="color:#c00">singular — toggle something off</span>');return;}
+  const yh=X.map(r=>r.reduce((s,v,i)=>s+v*beta[i],0));
+  const my=d3.mean(yv);
+  const ssr=yv.reduce((s,v,i)=>s+(v-yh[i])**2,0),sst=yv.reduce((s,v)=>s+(v-my)**2,0);
+  const r2=1-ssr/sst,k=X[0].length-1,adj=1-(1-r2)*(n-1)/(n-k-1);
+  // count predictors as the user sees them (insularity = 1 toggle but 2 dummy terms)
+  const nTog=active.length;
+  const insNote=modelPreds.insul?' (insularity = 2 dummy terms)':'';
+  d3.select('#mb-result').html(
+    `<b>R² = ${r2.toFixed(3)}</b> &nbsp; adjusted R² = ${adj.toFixed(3)} &nbsp; (n=${n}, ${nTog} variables / ${k} model terms${insNote})<br>`+
+    `<span style="color:var(--tinta-suave);font-size:12px">Active: ${active.map(a=>a==='insul'?'insularity':a).join(', ')}</span>`
+  );
+}
+function transpose(M){return M[0].map((_,j)=>M.map(r=>r[j]));}
+function matmul(A,B){return A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));}
+function matvec(A,v){return A.map(r=>r.reduce((s,x,i)=>s+x*v[i],0));}
+function solve(A,b){ // Gaussian elimination
+  const n=A.length,M=A.map((r,i)=>[...r,b[i]]);
+  for(let c=0;c<n;c++){
+    let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+    if(Math.abs(M[p][c])<1e-12)throw'singular';
+    [M[c],M[p]]=[M[p],M[c]];
+    for(let r=0;r<n;r++){if(r===c)continue;const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k];}
+  }
+  return M.map((r,i)=>r[n]/r[i]);
+}
+
+// ===== Module 3: correlation matrix =====
+function drawCorrMatrix(){
+  const keys=VARLIST.map(v=>v.key),labs=VARLIST.map(v=>v.label.replace(/\s*\(.*?\)/,''));
+  // build transformed columns
+  const cols=keys.map(k=>data.map(d=>{const v=vval(d,k);if(v==null)return null;const m=VARLIST.find(x=>x.key===k);return m.log?Math.log10(v):v;}));
+  function corr(a,b){
+    const pairs=[];for(let i=0;i<a.length;i++)if(a[i]!=null&&b[i]!=null)pairs.push([a[i],b[i]]);
+    const n=pairs.length,ma=d3.mean(pairs,p=>p[0]),mb=d3.mean(pairs,p=>p[1]);
+    let sab=0,saa=0,sbb=0;pairs.forEach(p=>{sab+=(p[0]-ma)*(p[1]-mb);saa+=(p[0]-ma)**2;sbb+=(p[1]-mb)**2;});
+    return sab/Math.sqrt(saa*sbb);
+  }
+  const N=keys.length,cell=46,lab=110,top=70;
+  const W=lab+N*cell+10,H=top+N*cell+10;
+  d3.select('#cm-chart').selectAll('*').remove();
+  const svg=d3.select('#cm-chart').append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width',W).style('max-width','100%');
+  for(let i=0;i<N;i++){
+    svg.append('text').attr('x',lab-6).attr('y',top+i*cell+cell/2+4).attr('text-anchor','end').attr('font-size',11).attr('fill','var(--tinta)').text(labs[i]);
+    svg.append('text').attr('transform',`translate(${lab+i*cell+cell/2},${top-6}) rotate(-45)`).attr('font-size',11).attr('fill','var(--tinta)').text(labs[i]);
+  }
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const r=corr(cols[i],cols[j]);
+    const t=Math.max(-1,Math.min(1,r));
+    const col=t>=0?`rgba(31,120,90,${Math.abs(t)})`:`rgba(214,41,30,${Math.abs(t)})`;
+    svg.append('rect').attr('x',lab+j*cell).attr('y',top+i*cell).attr('width',cell-2).attr('height',cell-2).attr('fill',col).attr('stroke','rgba(0,0,0,.06)')
+      .append('title').text(`${labs[i]} × ${labs[j]}: r=${r.toFixed(2)}`);
+    svg.append('text').attr('x',lab+j*cell+cell/2-1).attr('y',top+i*cell+cell/2+4).attr('text-anchor','middle').attr('font-size',10)
+      .attr('fill',Math.abs(t)>0.5?'#fff':'var(--tinta-suave)').text(r.toFixed(2));
+  }
+}
+
+load();
+</script>
+</body>
+</html>

@@ -190,9 +190,9 @@ differs by a constant; differences between models are identical.
 ## How to cite
 
 Kury, A.B. (2026) *SARDAUKAR: Species–Area Richness Dashboard — Analysing Undersampling in Kury's
-Arachnid Records* (Version 4.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXXX
+Arachnid Records* (Version 4.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25251050
 
-(Replace with the version DOI minted for this release. The concept DOI 10.5281/zenodo.20838413 always
+(The concept DOI 10.5281/zenodo.20838413 always
 resolves to the latest version.)
 
 ## License
